@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hawky for Breltz — Promise-to-Product Fit Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#0F5C6E',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#D9EEF2',
+            'on-primary-container': '#0F5C6E',
+            'banner-surface': '#EAF4F6',
+            'on-banner-surface': '#14202B',
+            'surface': '#F6F7F8',
+            'on-surface': '#14202B',
+            'surface-container': '#FFFFFF',
+            'on-surface-container': '#14202B',
+            'surface-subtle': '#F1F4F6',
+            'on-surface-subtle': '#5D6B78',
+            'on-surface-variant': '#5D6B78',
+            'outline': '#E2E6EA',
+            'outline-strong': '#CBD2D9',
+            'error': '#B3261E',
+            'on-error': '#FFFFFF',
+            'error-container': '#FCE8E6',
+            'on-error-container': '#8C1D18',
+            'success': '#1D7A4D',
+            'on-success': '#FFFFFF',
+            'success-container': '#E6F4EC',
+            'on-success-container': '#145937',
+            'warning': '#A06A00',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3DC',
+            'on-warning-container': '#7A5000',
+            // Dark mode PRD Table 10 exact tokens
+            'dark-bg': '#0E1419',
+            'dark-card': '#16202A',
+            'dark-text': '#E8EEF3',
+            'dark-muted': '#93A3B1',
+            'dark-line': '#263340',
+            'dark-line-strong': '#364554',
+            'dark-subtle': '#1C2834',
+            'dark-accent': '#5FC3D6',
+            'dark-accent-tint': '#16323B',
+            'dark-banner': '#132630',
+            'dark-bad': '#FF8B82',
+            'dark-bad-container': '#3D1B19',
+            'dark-ok': '#59D19A',
+            'dark-ok-container': '#133825',
+            'dark-warn': '#E8B04A',
+            'dark-warn-container': '#3E2E10',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '14px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '24px',
+            'page-margin': '28px',
+          },
+          fontFamily: {
+            'sans': ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['21px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'kpi-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Safe-area insets & scrollbars */
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD2D9;
+      border-radius: 4px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #364554;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid #0F5C6E;
+      outline-offset: 2px;
+    }
+    .dark button:focus-visible, .dark a:focus-visible, .dark input:focus-visible {
+      outline: 2px solid #5FC3D6;
+    }
+  </style>
+</head>
+<body class="bg-surface dark:bg-dark-bg text-on-surface dark:text-dark-text font-sans antialiased min-h-screen flex flex-col md:flex-row transition-colors duration-state-change">
+
+  <!-- Desktop Sidebar (230px fixed) -->
+  <aside style="width: 230px; min-width: 230px;" class="hidden md:flex flex-col min-h-screen bg-surface-container dark:bg-dark-card border-r border-outline dark:border-dark-line p-gutter-lg gap-gutter-xl shrink-0 sticky top-0 h-screen overflow-y-auto">
+    <!-- Brand / Header -->
+    <div class="px-2 pt-1 flex flex-col gap-gutter-xs">
+      <div class="font-headline text-headline-md text-on-surface dark:text-dark-text tracking-tight flex items-center justify-between">
+        <span>Hawky <span class="text-primary dark:text-dark-accent">for Breltz</span></span>
+      </div>
+      <p class="text-label-md text-on-surface-variant dark:text-dark-muted">Promise-to-Product Fit</p>
+    </div>
+
+    <!-- Navigation List (4 PRD User Journeys) -->
+    <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs flex-1">
+      <button type="button" onclick="navigateTo(1)" id="nav-btn-1" aria-current="page" class="w-full text-left rounded p-2.5 transition-colors duration-state-change bg-primary-container dark:bg-dark-accent-tint text-on-primary-container dark:text-dark-accent">
+        <div class="text-body-md font-semibold leading-tight">1 Profit after returns</div>
+        <div class="text-label-md text-on-surface-variant dark:text-dark-muted mt-0.5">Monday view, Aditya and Sneha</div>
+      </button>
+
+      <button type="button" onclick="navigateTo(2)" id="nav-btn-2" aria-current="false" class="w-full text-left rounded p-2.5 transition-colors duration-state-change hover:bg-surface-subtle dark:hover:bg-dark-subtle text-on-surface dark:text-dark-text">
+        <div class="text-body-md font-semibold leading-tight">2 Promise check</div>
+        <div class="text-label-md text-on-surface-variant dark:text-dark-muted mt-0.5">Ads vs product, Sneha and agency</div>
+      </button>
+
+      <button type="button" onclick="navigateTo(3)" id="nav-btn-3" aria-current="false" class="w-full text-left rounded p-2.5 transition-colors duration-state-change hover:bg-surface-subtle dark:hover:bg-dark-subtle text-on-surface dark:text-dark-text">
+        <div class="text-body-md font-semibold leading-tight">3 Product page</div>
+        <div class="text-label-md text-on-surface-variant dark:text-dark-muted mt-0.5">Before purchase, customer</div>
+      </button>
+
+      <button type="button" onclick="navigateTo(4)" id="nav-btn-4" aria-current="false" class="w-full text-left rounded p-2.5 transition-colors duration-state-change hover:bg-surface-subtle dark:hover:bg-dark-subtle text-on-surface dark:text-dark-text">
+        <div class="text-body-md font-semibold leading-tight">4 Return flow</div>
+        <div class="text-label-md text-on-surface-variant dark:text-dark-muted mt-0.5">At return, Pooja</div>
+      </button>
+    </nav>
+
+    <!-- Theme & Company Footer -->
+    <div class="pt-3 border-t border-outline dark:border-dark-line flex flex-col gap-2">
+      <div class="flex items-center justify-between">
+        <span class="text-label-sm text-on-surface-variant dark:text-dark-muted uppercase tracking-wider font-semibold">Theme</span>
+        <div class="inline-flex rounded border border-outline dark:border-dark-line bg-surface-subtle dark:bg-dark-subtle p-0.5" role="radiogroup" aria-label="Theme toggle">
+          <button type="button" onclick="setTheme('light')" id="theme-btn-light" aria-checked="true" role="radio" class="px-2 py-0.5 rounded-sm text-label-sm bg-surface-container dark:bg-dark-card shadow-sm text-on-surface dark:text-dark-text font-medium">Light</button>
+          <button type="button" onclick="setTheme('dark')" id="theme-btn-dark" aria-checked="false" role="radio" class="px-2 py-0.5 rounded-sm text-label-sm text-on-surface-variant dark:text-dark-muted hover:text-on-surface">Dark</button>
+        </div>
+      </div>
+      <p class="text-label-sm text-on-surface-variant dark:text-dark-muted">Breltz Bags · ₹38 Cr D2C</p>
+    </div>
+  </aside>
+
+  <!-- Mobile Top Bar (<760px) -->
+  <header class="md:hidden sticky top-0 z-20 bg-surface-container dark:bg-dark-card border-b border-outline dark:border-dark-line">
+    <div class="px-4 py-2.5 flex items-center justify-between border-b border-outline dark:border-dark-line">
+      <div class="flex flex-col">
+        <span class="text-headline-md font-bold text-on-surface dark:text-dark-text">Hawky <span class="text-primary dark:text-dark-accent">for Breltz</span></span>
+        <span class="text-label-sm text-on-surface-variant dark:text-dark-muted">Promise-to-Product Fit</span>
+      </div>
+      <button type="button" onclick="toggleTheme()" class="px-2.5 py-1 text-label-md rounded border border-outline dark:border-dark-line bg-surface-subtle dark:bg-dark-subtle text-on-surface dark:text-dark-text font-medium">
+        <span id="mobile-theme-label">Dark mode</span>
+      </button>
+    </div>
+    <!-- Horizontal Tab Strip -->
+    <nav aria-label="Mobile navigation" class="flex overflow-x-auto gap-1 p-2 scrollbar-none">
+      <button type="button" onclick="navigateTo(1)" id="mobile-nav-1" class="shrink-0 px-3 py-1.5 rounded text-label-md font-semibold bg-primary-container dark:bg-dark-accent-tint text-on-primary-container dark:text-dark-accent">
+        1 Profit after returns
+      </button>
+      <button type="button" onclick="navigateTo(2)" id="mobile-nav-2" class="shrink-0 px-3 py-1.5 rounded text-label-md font-medium text-on-surface-variant dark:text-dark-muted hover:bg-surface-subtle dark:hover:bg-dark-subtle">
+        2 Promise check
+      </button>
+      <button type="button" onclick="navigateTo(3)" id="mobile-nav-3" class="shrink-0 px-3 py-1.5 rounded text-label-md font-medium text-on-surface-variant dark:text-dark-muted hover:bg-surface-subtle dark:hover:bg-dark-subtle">
+        3 Product page
+      </button>
+      <button type="button" onclick="navigateTo(4)" id="mobile-nav-4" class="shrink-0 px-3 py-1.5 rounded text-label-md font-medium text-on-surface-variant dark:text-dark-muted hover:bg-surface-subtle dark:hover:bg-dark-subtle">
+        4 Return flow
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content Area (max 1040px) -->
+  <main class="flex-1 min-w-0 p-4 sm:p-page-margin overflow-y-auto">
+    <div style="max-width: 1040px;" class="mx-auto flex flex-col gap-gutter-md">
+
+      <!-- Persistent Top Prototype Banner -->
+      <div role="note" class="bg-banner-surface dark:bg-dark-banner border border-outline dark:border-dark-line rounded-md px-4 py-2.5 text-body-sm text-on-banner-surface dark:text-dark-text flex items-center justify-between gap-2">
+        <span><strong>Illustrative prototype.</strong> Figures marked <span class="font-semibold text-primary dark:text-dark-accent">✓</span> come from the discovery call. Ad-level spend, return rates and kept ROAS are sample values until the pilot joins ad, order and return records.</span>
+      </div>
+
+      <!-- ========================================================================= -->
+      <!-- SCREEN 1: Profit after returns                                           -->
+      <!-- ========================================================================= -->
+      <div id="screen-1" class="screen-view flex flex-col gap-gutter-md">
+        <!-- Page Header -->
+        <header class="flex flex-col gap-gutter-xs pt-1">
+          <h1 class="text-headline-lg text-on-surface dark:text-dark-text">Hypothesis: the ads that win on Meta ROAS may not win once returns are counted</h1>
+          <p class="text-body-sm text-on-surface-variant dark:text-dark-muted">Meta credits the sale at purchase and never hears about the return. Flip the ranking to see how today’s scale decisions could change.</p>
+        </header>
+
+        <!-- Main Card: Same four ads, two rankings -->
+        <section aria-label="Same four ads, two rankings" class="bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="text-headline-md text-on-surface dark:text-dark-text">Same four ads, two rankings</h2>
+              <p class="text-label-md text-on-surface-variant dark:text-dark-muted mt-0.5">Toggle to compare Meta-reported performance vs actual net retained revenue.</p>
+            </div>
+            <!-- Segmented Control -->
+            <div role="tablist" aria-label="Ranking mode" class="inline-flex items-center p-1 rounded bg-surface-subtle dark:bg-dark-subtle border border-outline dark:border-dark-line gap-1">
+              <button type="button" id="tab-meta" role="tab" aria-selected="true" onclick="setRanking('meta')" class="px-3 py-1 rounded-sm text-label-md bg-primary-container dark:bg-dark-accent-tint text-on-primary-container dark:text-dark-accent font-semibold transition-colors duration-state-change">
+                Meta ROAS (today)
+              </button>
+              <button type="button" id="tab-kept" role="tab" aria-selected="false" onclick="setRanking('kept')" class="px-3 py-1 rounded-sm text-label-md text-on-surface-variant dark:text-dark-muted hover:text-on-surface dark:hover:text-dark-text transition-colors duration-state-change">
+                Kept-sale ROAS
+              </button>
+            </div>
+          </div>
+
+          <!-- Table with horizontal scroll -->
+          <div class="border border-outline dark:border-dark-line rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr class="border-b border-outline dark:border-dark-line bg-surface-subtle dark:bg-dark-subtle">
+                  <th scope="col" class="px-3 py-2.5 text-label-md text-on-surface-variant dark:text-dark-muted font-semibold">Ad</th>
+                  <th scope="col" class="px-3 py-2.5 text-label-md text-on-surface-variant dark:text-dark-muted text-right font-semibold">Spend (₹ L)</th>
+                  <th scope="col" class="px-3 py-2.5 text-label-md text-on-surface-variant dark:text-dark-muted text-right font-semibold">Meta ROAS</th>
+                  <th scope="col" class="px-3 py-2.5 text-label-md text-on-surface-variant dark:text-dark-muted text-right font-semibold">Kept ROAS</th>
+                  <th scope="col" class="px-3 py-2.5 text-label-md text-on-surface-variant dark:text-dark-muted text-right font-semibold">Return rate</th>
+                  <th scope="col" class="px-3 py-2.5 text-label-md text-on-surface-variant dark:text-dark-muted font-semibold">Main reason</th>
+                  <th scope="col" class="px-3 py-2.5 text-label-md text-on-surface-variant dark:text-dark-muted font-semibold">Next step</th>
+                </tr>
+              </thead>
+              <tbody id="ads-table-body" class="divide-y divide-outline dark:divide-dark-line">
+                <!-- Dynamically populated via JS according to PRD specification -->
+              </tbody>
+            </table>
+          </div>
+
+          <p class="text-label-md text-on-surface-variant dark:text-dark-muted">
+            Kept-sale ROAS = Meta ROAS × (1 − return rate), before return costs. Returns arrive 8-10 days after delivery <span class="font-semibold text-primary dark:text-dark-accent">✓</span>, so ads under about 3 weeks old would show as estimates. Only about 40% of orders carry a reliable ad source <span class="font-semibold text-primary dark:text-dark-accent">✓</span>, so ad-level figures are directional until the order-ID join is live.
+          </p>
+        </section>
+
+        <!-- Four KPI Tiles -->
+        <section aria-label="Baseline margin and return metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <span class="text-label-md text-on-surface-variant dark:text-dark-muted">Contribution margin <span class="font-semibold text-primary dark:text-dark-accent">✓</span></span>
+            <div>
+              <p class="text-kpi-lg text-error dark:text-dark-bad font-semibold tabular-nums">9%</p>
+              <p class="text-body-sm text-on-surface-variant dark:text-dark-muted mt-1">was 22% two years ago</p>
+            </div>
+          </article>
+
+          <article class="bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <span class="text-label-md text-on-surface-variant dark:text-dark-muted">Meta-reported ROAS <span class="font-semibold text-primary dark:text-dark-accent">✓</span></span>
+            <div>
+              <p class="text-kpi-lg text-on-surface dark:text-dark-text font-semibold tabular-nums">3.2x</p>
+              <p class="text-body-sm text-on-surface-variant dark:text-dark-muted mt-1">scale rule: above 3x</p>
+            </div>
+          </article>
+
+          <article class="bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <span class="text-label-md text-on-surface-variant dark:text-dark-muted">Website customer-initiated returns <span class="font-semibold text-primary dark:text-dark-accent">✓</span></span>
+            <div>
+              <p class="text-kpi-lg text-error dark:text-dark-bad font-semibold tabular-nums">21-22%</p>
+              <p class="text-body-sm text-on-surface-variant dark:text-dark-muted mt-1">target: under 12%</p>
+            </div>
+          </article>
+
+          <article class="bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <span class="text-label-md text-on-surface-variant dark:text-dark-muted">Commuter returns graded A <span class="font-semibold text-primary dark:text-dark-accent">✓</span></span>
+            <div>
+              <p class="text-kpi-lg text-on-surface dark:text-dark-text font-semibold tabular-nums">75-80%</p>
+              <p class="text-body-sm text-on-surface-variant dark:text-dark-muted mt-1">unused, not defective</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Margin Recovery Bridge Card -->
+        <section aria-label="Margin recovery bridge" class="bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="text-headline-md text-on-surface dark:text-dark-text">Where margin could come back (to be tested in the pilot)</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md items-stretch">
+            <div class="p-3 rounded bg-surface-subtle dark:bg-dark-subtle border border-outline dark:border-dark-line flex flex-col justify-between gap-gutter-xs">
+              <span class="text-label-md text-on-surface-variant dark:text-dark-muted">Today</span>
+              <p class="text-kpi-lg text-error dark:text-dark-bad font-semibold tabular-nums">9%</p>
+              <span class="text-body-sm text-on-surface-variant dark:text-dark-muted">Current contribution margin</span>
+            </div>
+
+            <div class="p-3 rounded bg-banner-surface dark:bg-dark-banner border border-outline dark:border-dark-line flex flex-col justify-between gap-gutter-xs">
+              <span class="text-label-md text-primary dark:text-dark-accent font-medium">Returns fix, company-wide</span>
+              <p class="text-kpi-lg text-primary dark:text-dark-accent font-semibold tabular-nums">+2-3 pts</p>
+              <span class="text-body-sm text-on-surface-variant dark:text-dark-muted">+4-6 on website if every avoided return becomes a kept sale</span>
+            </div>
+
+            <div class="p-3 rounded bg-surface-subtle dark:bg-dark-subtle border border-outline dark:border-dark-line flex flex-col justify-between gap-gutter-xs">
+              <span class="text-label-md text-on-surface-variant dark:text-dark-muted">Other levers (spend on kept ROAS, RTO, discounts)</span>
+              <p class="text-kpi-lg text-warning dark:text-dark-warn font-semibold tabular-nums">unproven</p>
+              <span class="text-body-sm text-on-surface-variant dark:text-dark-muted">Pricing, freight, and COGS</span>
+            </div>
+
+            <div class="p-3 rounded bg-success-container dark:bg-dark-ok-container border border-outline dark:border-dark-line flex flex-col justify-between gap-gutter-xs">
+              <span class="text-label-md text-on-success-container dark:text-dark-ok font-medium">Target <span class="font-semibold text-primary dark:text-dark-accent">✓</span></span>
+              <p class="text-kpi-lg text-success dark:text-dark-ok font-semibold tabular-nums">18%</p>
+              <span class="text-body-sm text-on-success-container dark:text-dark-ok">Healthy D2C contribution</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Two Collapsed Accordions -->
+        <section aria-label="Supporting notes" class="flex flex-col gap-gutter-sm">
+          <details class="group bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md px-4 py-3 transition-colors">
+            <summary class="cursor-pointer text-body-md font-semibold text-on-surface dark:text-dark-text list-none flex items-center justify-between">
+              <span>Where returns come from (channel and product)</span>
+              <span class="text-label-md text-on-surface-variant dark:text-dark-muted group-open:rotate-45 transition-transform duration-state-change font-bold text-base">+</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-outline dark:border-dark-line grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Left: By Channel -->
+              <div class="flex flex-col gap-2">
+                <span class="text-label-md font-semibold text-on-surface dark:text-dark-text">By channel (customer-initiated <span class="font-semibold text-primary dark:text-dark-accent">✓</span>):</span>
+                
+                <div class="flex flex-col gap-1.5 text-body-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="text-on-surface dark:text-dark-text font-medium">Myntra</span>
+                    <span class="font-semibold text-error dark:text-dark-bad">31%</span>
+                  </div>
+                  <div class="w-full bg-surface-subtle dark:bg-dark-subtle rounded-full h-2 overflow-hidden">
+                    <div class="bg-error dark:bg-dark-bad h-2 rounded-full" style="width: 77%;"></div>
+                  </div>
+
+                  <div class="flex items-center justify-between pt-1">
+                    <span class="text-on-surface dark:text-dark-text font-medium">Website <span class="text-primary dark:text-dark-accent">✓</span></span>
+                    <span class="font-semibold text-error dark:text-dark-bad">21-22%</span>
+                  </div>
+                  <div class="w-full bg-surface-subtle dark:bg-dark-subtle rounded-full h-2 overflow-hidden">
+                    <div class="bg-warning dark:bg-dark-warn h-2 rounded-full" style="width: 54%;"></div>
+                  </div>
+
+                  <div class="flex items-center justify-between pt-1">
+                    <span class="text-on-surface dark:text-dark-text font-medium">Amazon <span class="text-primary dark:text-dark-accent">✓</span></span>
+                    <span class="font-semibold text-success dark:text-dark-ok">13-14%</span>
+                  </div>
+                  <div class="w-full bg-surface-subtle dark:bg-dark-subtle rounded-full h-2 overflow-hidden">
+                    <div class="bg-success dark:bg-dark-ok h-2 rounded-full" style="width: 34%;"></div>
+                  </div>
+                </div>
+
+                <p class="text-body-sm text-on-surface-variant dark:text-dark-muted mt-1">
+                  Myntra’s listing may still show the old zip-in sleeve and “30L” (to confirm). Amazon has 2,400 reviews and a size-comparison image.
+                </p>
+              </div>
+
+              <!-- Right: By Product & Customer Type -->
+              <div class="p-3 bg-surface-subtle dark:bg-dark-subtle rounded text-body-sm text-on-surface-variant dark:text-dark-muted flex flex-col gap-1.5">
+                <span class="text-label-md font-semibold text-on-surface dark:text-dark-text">By product (weekly returns sheet <span class="font-semibold text-primary dark:text-dark-accent">✓</span>):</span>
+                <p>Most returned by volume: <strong class="text-on-surface dark:text-dark-text">Commuter 28L Black</strong></p>
+                <p>Highest rate: <strong class="text-on-surface dark:text-dark-text">Commuter 28L Sage and Dusty Rose</strong>, then Voyager 40L</p>
+                <p>School bags: <strong class="text-on-surface dark:text-dark-text">almost never return</strong></p>
+                
+                <div class="pt-2 mt-1 border-t border-outline dark:border-dark-line">
+                  <p><strong class="text-on-surface dark:text-dark-text">By customer type:</strong> first-time vs repeat is not tracked today. The join adds it, and it tests whether audience mix, not the creative, is behind the April rise.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="group bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md px-4 py-3 transition-colors">
+            <summary class="cursor-pointer text-body-md font-semibold text-on-surface dark:text-dark-text list-none flex items-center justify-between">
+              <span>Why this screen</span>
+              <span class="text-label-md text-on-surface-variant dark:text-dark-muted group-open:rotate-45 transition-transform duration-state-change font-bold text-base">+</span>
+            </summary>
+            <p class="text-body-sm text-on-surface-variant dark:text-dark-muted mt-2 pt-2 border-t border-outline dark:border-dark-line">
+              Aditya asked why people return, with numbers, and wants to act without killing growth. Sneha’s dashboard shows 3.2x but nothing after returns. The best-looking ads (4.5-5x) were scaled hardest from April, when returns rose. April also brought a vendor change and the V2 launch, so this is a hypothesis the pilot must confirm.
+            </p>
+          </details>
+        </section>
+      </div>
+
+      <!-- ========================================================================= -->
+      <!-- SCREEN 2: Promise check                                                  -->
+      <!-- ========================================================================= -->
+      <div id="screen-2" class="screen-view hidden flex flex-col gap-gutter-md">
+        <!-- Page Header -->
+        <header class="flex flex-col gap-gutter-xs pt-1">
+          <h1 class="text-headline-lg text-on-surface dark:text-dark-text">Catch the mismatch before the ad goes live</h1>
+          <p class="text-body-sm text-on-surface-variant dark:text-dark-muted">One spec for the Commuter 28L (V2, launched in February, officially 15.6″ laptops). Every ad, listing and page is checked against it.</p>
+        </header>
+
+        <!-- Two Cards Side by Side -->
+        <section aria-label="Ad copy check and live assets" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Left Card: Check ad copy -->
+          <article class="bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="text-headline-md text-on-surface dark:text-dark-text">Check ad copy</h2>
+              <p class="text-body-sm text-on-surface-variant dark:text-dark-muted">Today copy is approved on a WhatsApp group with no product check <span class="font-semibold text-primary dark:text-dark-accent">✓</span>. In the pilot this check runs inside that group.</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <label for="ad-copy-input" class="text-label-md text-on-surface-variant dark:text-dark-muted">Draft ad or listing line</label>
+              <input id="ad-copy-input" type="text" value="Fits up to 16-inch laptops" oninput="checkCopy()" class="w-full rounded border border-outline-strong dark:border-dark-line-strong bg-surface-container dark:bg-dark-card px-3 py-2 text-body-md text-on-surface dark:text-dark-text focus:border-primary dark:focus:border-dark-accent focus:ring-1 focus:ring-primary">
+              
+              <!-- Quick test chips for ease of testing -->
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                <span class="text-label-sm text-on-surface-variant dark:text-dark-muted">Try sample:</span>
+                <button type="button" onclick="setAdSample('Fits up to 16-inch laptops')" class="px-2 py-0.5 rounded-sm bg-surface-subtle dark:bg-dark-subtle text-label-sm text-on-surface-variant hover:text-on-surface border border-outline dark:border-dark-line">16-inch claim</button>
+                <button type="button" onclick="setAdSample('Fits up to 15.6-inch laptops')" class="px-2 py-0.5 rounded-sm bg-surface-subtle dark:bg-dark-subtle text-label-sm text-on-surface-variant hover:text-on-surface border border-outline dark:border-dark-line">15.6″ (spec)</button>
+                <button type="button" onclick="setAdSample('Spacious 30L Commuter backpack')" class="px-2 py-0.5 rounded-sm bg-surface-subtle dark:bg-dark-subtle text-label-sm text-on-surface-variant hover:text-on-surface border border-outline dark:border-dark-line">30L old spec</button>
+                <button type="button" onclick="setAdSample('Spacious 30L bag for 16-inch laptops')" class="px-2 py-0.5 rounded-sm bg-surface-subtle dark:bg-dark-subtle text-label-sm text-on-surface-variant hover:text-on-surface border border-outline dark:border-dark-line">Both errors</button>
+              </div>
+
+              <div class="pt-1">
+                <button type="button" onclick="checkCopy()" class="px-4 py-2 rounded bg-primary dark:bg-dark-accent text-on-primary dark:text-dark-bg font-semibold text-label-md hover:opacity-90 transition-opacity">
+                  Check against spec
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic result box with aria-live -->
+            <div id="copy-check-result" role="status" aria-live="polite" class="p-3 rounded bg-warning-container dark:bg-dark-warn-container border border-outline dark:border-dark-line text-on-warning-container dark:text-dark-warn text-body-sm transition-all duration-state-change">
+              <strong class="font-semibold">Needs product sign-off</strong> · Says 16″; spec is 15.6″ (a 16″ laptop fits but is tight). Suggested: “Fits up to 15.6-inch laptops”.
+            </div>
+
+            <div class="p-3 bg-surface-subtle dark:bg-dark-subtle rounded border border-outline dark:border-dark-line text-label-md text-on-surface-variant dark:text-dark-muted flex flex-col gap-1 mt-auto">
+              <span class="font-semibold text-on-surface dark:text-dark-text">Official Spec Gate: Commuter 28L (V2)</span>
+              <span>• Capacity: 28 Litres (V1 was 30L)</span>
+              <span>• Sleeve: Padded, fits laptops up to 15.6″</span>
+              <span>• Colours: Classic Black, Sage Green (daylight reads grey), Dusty Rose (daylight reads brown)</span>
+            </div>
+          </article>
+
+          <!-- Right Card: Live assets today -->
+          <article class="bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <header class="flex items-center justify-between">
+              <h2 class="text-headline-md text-on-surface dark:text-dark-text">Live assets today</h2>
+              <span class="text-label-sm text-on-surface-variant dark:text-dark-muted">5 tracked channels</span>
+            </header>
+
+            <div class="divide-y divide-outline dark:divide-dark-line">
+              <!-- Row 1: Website product page -->
+              <div class="py-3 first:pt-0 flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-0.5">
+                  <span class="text-body-md font-semibold text-on-surface dark:text-dark-text">Website product page</span>
+                  <span class="text-body-sm text-on-surface-variant dark:text-dark-muted">In sync</span>
+                </div>
+                <span role="status" class="inline-flex items-center shrink-0 px-2.5 py-0.5 rounded-full bg-success-container dark:bg-dark-ok-container text-on-success-container dark:text-dark-ok text-label-md font-semibold">
+                  OK
+                </span>
+              </div>
+
+              <!-- Row 2: Meta carousel -->
+              <div class="py-3 flex items-center justify-between gap-gutter-md" id="asset-row-meta">
+                <div class="flex flex-col gap-0.5">
+                  <span class="text-body-md font-semibold text-on-surface dark:text-dark-text">Meta carousel</span>
+                  <span class="text-body-sm text-on-surface-variant dark:text-dark-muted" id="asset-desc-meta">Says “16-inch”, spec is 15.6″</span>
+                </div>
+                <button type="button" onclick="assignAssetFix(this, 'meta')" class="shrink-0 px-3 py-1.5 rounded bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line text-label-md text-on-surface dark:text-dark-text hover:bg-surface-subtle dark:hover:bg-dark-subtle transition-colors">
+                  Assign fix
+                </button>
+              </div>
+
+              <!-- Row 3: Myntra listing -->
+              <div class="py-3 flex items-center justify-between gap-gutter-md" id="asset-row-myntra">
+                <div class="flex flex-col gap-0.5">
+                  <span class="text-body-md font-semibold text-on-surface dark:text-dark-text">Myntra listing</span>
+                  <span class="text-body-sm text-on-surface-variant dark:text-dark-muted" id="asset-desc-myntra">May show old sleeve photos and “30L” (to confirm)</span>
+                </div>
+                <button type="button" onclick="assignAssetFix(this, 'myntra')" class="shrink-0 px-3 py-1.5 rounded bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line text-label-md text-on-surface dark:text-dark-text hover:bg-surface-subtle dark:hover:bg-dark-subtle transition-colors">
+                  Assign fix
+                </button>
+              </div>
+
+              <!-- Row 4: Amazon listing -->
+              <div class="py-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-0.5">
+                  <span class="text-body-md font-semibold text-on-surface dark:text-dark-text">Amazon listing</span>
+                  <span class="text-body-sm text-on-surface-variant dark:text-dark-muted">In sync, has scale image and reviews</span>
+                </div>
+                <span role="status" class="inline-flex items-center shrink-0 px-2.5 py-0.5 rounded-full bg-success-container dark:bg-dark-ok-container text-on-success-container dark:text-dark-ok text-label-md font-semibold">
+                  OK
+                </span>
+              </div>
+
+              <!-- Row 5: Top UGC video -->
+              <div class="py-3 last:pb-0 flex items-center justify-between gap-gutter-md" id="asset-row-ugc">
+                <div class="flex flex-col gap-0.5">
+                  <span class="text-body-md font-semibold text-on-surface dark:text-dark-text">Top UGC video</span>
+                  <span class="text-body-sm text-on-surface-variant dark:text-dark-muted" id="asset-desc-ugc">Frame check: laptop looks about 13″ on a petite creator, no caveat (to confirm)</span>
+                </div>
+                <button type="button" onclick="assignAssetFix(this, 'ugc')" class="shrink-0 px-3 py-1.5 rounded bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line text-label-md text-on-surface dark:text-dark-text hover:bg-surface-subtle dark:hover:bg-dark-subtle transition-colors">
+                  Send for review
+                </button>
+              </div>
+            </div>
+
+            <p class="text-label-md text-on-surface-variant dark:text-dark-muted pt-2 border-t border-outline dark:border-dark-line">
+              Per PRD: Clicking assign changes status to an amber “In progress” chip. It never turns green, because assigned is not yet fixed in production.
+            </p>
+          </article>
+        </section>
+
+        <!-- Collapsed Accordion -->
+        <section aria-label="Supporting notes">
+          <details class="group bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md px-4 py-3 transition-colors">
+            <summary class="cursor-pointer text-body-md font-semibold text-on-surface dark:text-dark-text list-none flex items-center justify-between">
+              <span>Why this screen</span>
+              <span class="text-label-md text-on-surface-variant dark:text-dark-muted group-open:rotate-45 transition-transform duration-state-change font-bold text-base">+</span>
+            </summary>
+            <p class="text-body-sm text-on-surface-variant dark:text-dark-muted mt-2 pt-2 border-t border-outline dark:border-dark-line">
+              V2 is slimmer and officially 15.6″, but in March the agency rewrote the overlay to “16-inch”. A 16″ laptop goes in but is tight, so the check asks for product sign-off instead of a hard block. The best-performing video probably shows a 13″ laptop on a petite creator, which text checks cannot catch, so video frames are tagged and sent to a human.
+            </p>
+          </details>
+        </section>
+      </div>
+
+      <!-- ========================================================================= -->
+      <!-- SCREEN 3: Product page                                                   -->
+      <!-- ========================================================================= -->
+      <div id="screen-3" class="screen-view hidden flex flex-col gap-gutter-md">
+        <!-- Page Header -->
+        <header class="flex flex-col gap-gutter-xs pt-1">
+          <h1 class="text-headline-lg text-on-surface dark:text-dark-text">Show the real fit on the product page</h1>
+          <p class="text-body-sm text-on-surface-variant dark:text-dark-muted">Amazon, with a person-with-bag image and reviews, returns at 13-14% <span class="font-semibold text-primary dark:text-dark-accent">✓</span>. The website shows dimensions as text in a Specifications tab <span class="font-semibold text-primary dark:text-dark-accent">✓</span>. This adds the same help without touching ad spend.</p>
+        </header>
+
+        <!-- Two Helper Cards Side by Side -->
+        <section aria-label="Product page customer helpers" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Left Card: Will my laptop fit? -->
+          <article class="bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <h2 class="text-headline-md text-on-surface dark:text-dark-text">Will my laptop fit?</h2>
+                <p class="text-label-md text-on-surface-variant dark:text-dark-muted mt-0.5">Interactive pre-purchase fit checker widget for Breltz.com</p>
+              </div>
+
+              <!-- Segmented Control -->
+              <div role="tablist" aria-label="Laptop screen size" class="inline-flex flex-wrap items-center p-1 rounded bg-surface-subtle dark:bg-dark-subtle border border-outline dark:border-dark-line gap-1 self-start">
+                <button type="button" data-size="13.3" onclick="setLaptopSize('13.3')" class="laptop-tab px-2.5 py-1 rounded-sm text-label-md text-on-surface-variant dark:text-dark-muted hover:text-on-surface dark:hover:text-dark-text transition-colors">13.3″</button>
+                <button type="button" data-size="14" onclick="setLaptopSize('14')" class="laptop-tab px-2.5 py-1 rounded-sm text-label-md text-on-surface-variant dark:text-dark-muted hover:text-on-surface dark:hover:text-dark-text transition-colors">14″</button>
+                <button type="button" data-size="15.6" onclick="setLaptopSize('15.6')" aria-selected="true" class="laptop-tab px-2.5 py-1 rounded-sm text-label-md bg-primary-container dark:bg-dark-accent-tint text-on-primary-container dark:text-dark-accent font-semibold transition-colors">15.6″</button>
+                <button type="button" data-size="16" onclick="setLaptopSize('16')" class="laptop-tab px-2.5 py-1 rounded-sm text-label-md text-on-surface-variant dark:text-dark-muted hover:text-on-surface dark:hover:text-dark-text transition-colors">16″</button>
+                <button type="button" data-size="17" onclick="setLaptopSize('17')" class="laptop-tab px-2.5 py-1 rounded-sm text-label-md text-on-surface-variant dark:text-dark-muted hover:text-on-surface dark:hover:text-dark-text transition-colors">17″</button>
+              </div>
+
+              <!-- SVG Scale Line Drawing (Matching exact snippet and PRD SVG canvas) -->
+              <div class="p-4 rounded bg-surface-subtle dark:bg-dark-subtle border border-outline dark:border-dark-line flex flex-col gap-2">
+                <svg viewBox="0 0 360 150" width="100%" class="max-w-full overflow-visible" role="img" aria-label="Laptop drawn inside the compartment">
+                  <!-- Dashed compartment: 15.6" official -->
+                  <rect x="20" y="20" width="312" height="110" rx="10" fill="none" stroke="currentColor" class="text-outline-strong dark:text-dark-line-strong" stroke-dasharray="5 4" stroke-width="2"/>
+                  <!-- Solid teal laptop shape drawn to proportional scale -->
+                  <rect id="lr" x="24" y="40" width="260" height="70" rx="4" class="fill-primary dark:fill-dark-accent transition-all duration-300" opacity=".85"/>
+                  <text x="24" y="14" font-size="11" class="fill-on-surface-variant dark:fill-dark-muted font-medium">Padded compartment: 15.6″ official</text>
+                  <!-- Laptop size label inside rect -->
+                  <text id="lr-text" x="154" y="80" text-anchor="middle" font-size="12" font-weight="600" class="fill-on-primary dark:fill-dark-bg transition-all duration-300">15.6″ laptop</text>
+                </svg>
+              </div>
+
+              <!-- Verdict Line with Icon -->
+              <div class="flex items-center gap-2">
+                <div id="laptop-verdict-icon" class="w-3 h-3 rounded-full bg-success dark:bg-dark-ok shrink-0"></div>
+                <p id="laptop-verdict" class="text-body-md text-success dark:text-dark-ok font-medium">
+                  <strong class="font-semibold">Fits</strong> in the padded compartment.
+                </p>
+              </div>
+            </div>
+
+            <p class="text-label-md text-on-surface-variant dark:text-dark-muted pt-3 border-t border-outline dark:border-dark-line">
+              Drawn to scale by laptop width. A real size-on-a-person photo is a to-do for the next shoot.
+            </p>
+          </article>
+
+          <!-- Right Card: Colour in daylight -->
+          <article class="bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <h2 class="text-headline-md text-on-surface dark:text-dark-text">Colour in daylight</h2>
+                <p class="text-label-md text-on-surface-variant dark:text-dark-muted mt-0.5">Studio lights vs actual natural outdoor lighting</p>
+              </div>
+
+              <!-- Segmented Control -->
+              <div role="tablist" aria-label="Bag colour" class="inline-flex items-center p-1 rounded bg-surface-subtle dark:bg-dark-subtle border border-outline dark:border-dark-line gap-1 self-start">
+                <button type="button" id="colour-sage" onclick="setColour('g')" aria-selected="true" class="px-3 py-1 rounded-sm text-label-md bg-primary-container dark:bg-dark-accent-tint text-on-primary-container dark:text-dark-accent font-semibold transition-colors">Sage Green</button>
+                <button type="button" id="colour-rose" onclick="setColour('r')" aria-selected="false" class="px-3 py-1 rounded-sm text-label-md text-on-surface-variant dark:text-dark-muted hover:text-on-surface dark:hover:text-dark-text transition-colors">Dusty Rose</button>
+              </div>
+
+              <!-- Two Colour Swatches Side by Side -->
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-2">
+                  <div id="swatch-studio" style="background-color: #8fa88f; height: 96px;" class="w-full rounded border border-outline dark:border-dark-line shadow-inner flex items-end p-2 transition-colors duration-200">
+                    <span class="text-[11px] font-semibold bg-black/50 text-white px-2 py-0.5 rounded">Studio</span>
+                  </div>
+                  <span class="text-label-md text-on-surface dark:text-dark-text font-medium">Studio shot (e-com catalog)</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <div id="swatch-daylight" style="background-color: #9ba59d; height: 96px;" class="w-full rounded border border-outline dark:border-dark-line shadow-inner flex items-end p-2 transition-colors duration-200">
+                    <span class="text-[11px] font-semibold bg-black/50 text-white px-2 py-0.5 rounded">Daylight</span>
+                  </div>
+                  <span class="text-label-md text-on-surface dark:text-dark-text font-medium">Real-world daylight</span>
+                </div>
+              </div>
+
+              <div class="p-3 bg-surface-subtle dark:bg-dark-subtle rounded border border-outline dark:border-dark-line">
+                <p id="colour-note" class="text-body-md text-on-surface dark:text-dark-text">
+                  Sage Green looks greyer in daylight than in our studio shots.
+                </p>
+              </div>
+            </div>
+
+            <p class="text-label-md text-on-surface-variant dark:text-dark-muted pt-3 border-t border-outline dark:border-dark-line">
+              Customers say Sage reads greyer and Dusty Rose browner <span class="font-semibold text-primary dark:text-dark-accent">✓</span>. Swatches are illustrative.
+            </p>
+          </article>
+        </section>
+
+        <!-- Collapsed Accordion -->
+        <section aria-label="Supporting notes">
+          <details class="group bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md px-4 py-3 transition-colors">
+            <summary class="cursor-pointer text-body-md font-semibold text-on-surface dark:text-dark-text list-none flex items-center justify-between">
+              <span>Why this screen</span>
+              <span class="text-label-md text-on-surface-variant dark:text-dark-muted group-open:rotate-45 transition-transform duration-state-change font-bold text-base">+</span>
+            </summary>
+            <p class="text-body-sm text-on-surface-variant dark:text-dark-muted mt-2 pt-2 border-t border-outline dark:border-dark-line">
+              Laptop fit and colour come up in tickets, but only as free text, so their share is unmeasured. This screen is the cheapest fix and the cleanest A/B test. It has no growth cost.
+            </p>
+          </details>
+        </section>
+      </div>
+
+      <!-- ========================================================================= -->
+      <!-- SCREEN 4: Return flow                                                    -->
+      <!-- ========================================================================= -->
+      <div id="screen-4" class="screen-view hidden flex flex-col gap-gutter-md">
+        <!-- Page Header -->
+        <header class="flex flex-col gap-gutter-xs pt-1">
+          <h1 class="text-headline-lg text-on-surface dark:text-dark-text">Save the sale where it can be saved, and learn why when it can’t</h1>
+          <p class="text-body-sm text-on-surface-variant dark:text-dark-muted">The reason is asked once, with the full set of options, and only some reasons get an offer. Both choices carry equal weight.</p>
+        </header>
+
+        <!-- Dual Phone Mock-ups + Right Team Card -->
+        <section aria-label="Customer return flow and team record" class="flex flex-wrap xl:flex-nowrap items-start gap-gutter-md">
+          
+          <!-- Phone 1: Return request reason selector (340px wide, dark bezel) -->
+          <div style="width: 340px; min-width: 340px; border-radius: 30px; border-width: 8px;" class="border-on-surface dark:border-dark-line-strong bg-surface-container dark:bg-dark-card p-4 flex flex-col gap-gutter-md shrink-0 shadow-lg">
+            <!-- Phone Speaker Bar & Header -->
+            <div class="flex flex-col items-center">
+              <div class="w-16 h-1 rounded-full bg-outline-strong dark:bg-dark-line mb-3"></div>
+            </div>
+
+            <div class="flex flex-col gap-0.5 pb-2 border-b border-outline dark:border-dark-line">
+              <h2 class="text-headline-md text-on-surface dark:text-dark-text">Return request</h2>
+              <p class="text-body-sm text-on-surface-variant dark:text-dark-muted">Commuter 28L · Sage Green</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <p class="text-label-md text-on-surface dark:text-dark-text font-semibold">Main reason?</p>
+              
+              <!-- 8 Return Reasons -->
+              <div class="flex flex-col gap-1.5" id="reason-buttons-list">
+                <button type="button" onclick="selectReturnReason('fit')" id="reason-btn-fit" class="reason-choice-btn w-full text-left px-3 py-2 rounded border border-primary dark:border-dark-accent bg-primary-container dark:bg-dark-accent-tint text-body-sm text-on-surface dark:text-dark-text font-medium transition-colors">
+                  My laptop doesn’t fit properly
+                </button>
+                <button type="button" onclick="selectReturnReason('size')" id="reason-btn-size" class="reason-choice-btn w-full text-left px-3 py-2 rounded border border-outline dark:border-dark-line bg-surface-container dark:bg-dark-card hover:bg-surface-subtle dark:hover:bg-dark-subtle text-body-sm text-on-surface dark:text-dark-text transition-colors">
+                  It’s smaller than I expected
+                </button>
+                <button type="button" onclick="selectReturnReason('col')" id="reason-btn-col" class="reason-choice-btn w-full text-left px-3 py-2 rounded border border-outline dark:border-dark-line bg-surface-container dark:bg-dark-card hover:bg-surface-subtle dark:hover:bg-dark-subtle text-body-sm text-on-surface dark:text-dark-text transition-colors">
+                  The colour differs from the pictures
+                </button>
+                <button type="button" onclick="selectReturnReason('two')" id="reason-btn-two" class="reason-choice-btn w-full text-left px-3 py-2 rounded border border-outline dark:border-dark-line bg-surface-container dark:bg-dark-card hover:bg-surface-subtle dark:hover:bg-dark-subtle text-body-sm text-on-surface dark:text-dark-text transition-colors">
+                  I ordered two and am keeping one
+                </button>
+                <button type="button" onclick="selectReturnReason('dmg')" id="reason-btn-dmg" class="reason-choice-btn w-full text-left px-3 py-2 rounded border border-outline dark:border-dark-line bg-surface-container dark:bg-dark-card hover:bg-surface-subtle dark:hover:bg-dark-subtle text-body-sm text-on-surface dark:text-dark-text transition-colors">
+                  Received damaged
+                </button>
+                <button type="button" onclick="selectReturnReason('wrong')" id="reason-btn-wrong" class="reason-choice-btn w-full text-left px-3 py-2 rounded border border-outline dark:border-dark-line bg-surface-container dark:bg-dark-card hover:bg-surface-subtle dark:hover:bg-dark-subtle text-body-sm text-on-surface dark:text-dark-text transition-colors">
+                  Wrong item received
+                </button>
+                <button type="button" onclick="selectReturnReason('dis')" id="reason-btn-dis" class="reason-choice-btn w-full text-left px-3 py-2 rounded border border-outline dark:border-dark-line bg-surface-container dark:bg-dark-card hover:bg-surface-subtle dark:hover:bg-dark-subtle text-body-sm text-on-surface dark:text-dark-text transition-colors">
+                  I didn’t like it
+                </button>
+                <button type="button" onclick="selectReturnReason('oth')" id="reason-btn-oth" class="reason-choice-btn w-full text-left px-3 py-2 rounded border border-outline dark:border-dark-line bg-surface-container dark:bg-dark-card hover:bg-surface-subtle dark:hover:bg-dark-subtle text-body-sm text-on-surface dark:text-dark-text transition-colors">
+                  Other (tell us more)
+                </button>
+              </div>
+            </div>
+            
+            <div class="text-[11px] text-on-surface-variant dark:text-dark-muted text-center pt-1 border-t border-outline dark:border-dark-line">
+              Step 1 of 2: Customer selection
+            </div>
+          </div>
+
+          <!-- Phone 2: Follow-up state / Offer / Resolution (340px wide) -->
+          <div style="width: 340px; min-width: 340px; border-radius: 30px; border-width: 8px;" class="border-on-surface dark:border-dark-line-strong bg-surface-container dark:bg-dark-card p-4 flex flex-col justify-between gap-gutter-md shrink-0 shadow-lg min-h-[460px]">
+            <div>
+              <!-- Phone Speaker Bar & Header -->
+              <div class="flex flex-col items-center">
+                <div class="w-16 h-1 rounded-full bg-outline-strong dark:bg-dark-line mb-3"></div>
+              </div>
+
+              <div class="flex flex-col gap-0.5 pb-2 border-b border-outline dark:border-dark-line">
+                <span class="text-label-md text-on-surface-variant dark:text-dark-muted">Commuter 28L · Sage Green</span>
+                <h2 id="phone2-title" class="text-headline-md text-on-surface dark:text-dark-text">Before we book the pickup</h2>
+              </div>
+
+              <!-- Offer Body Description -->
+              <div class="pt-3">
+                <p id="phone2-body" class="text-body-md text-on-surface dark:text-dark-text">
+                  The 28L takes laptops up to 15.6″ in the rear padded compartment. Want to see where it goes?
+                </p>
+              </div>
+            </div>
+
+            <!-- Dynamic Buttons / Outcome -->
+            <div id="phone2-actions" class="flex flex-col gap-2 pt-2">
+              <button type="button" onclick="handleOfferAccept()" id="phone2-btn-offer" class="w-full px-3 py-2.5 rounded border border-primary dark:border-dark-accent bg-surface-container dark:bg-dark-card text-primary dark:text-dark-accent font-semibold text-label-md text-center hover:bg-primary-container dark:hover:bg-dark-accent-tint transition-colors">
+                Show me the compartment
+              </button>
+              <button type="button" onclick="handleOfferDecline()" id="phone2-btn-return" class="w-full px-3 py-2.5 rounded border border-primary dark:border-dark-accent bg-surface-container dark:bg-dark-card text-primary dark:text-dark-accent font-semibold text-label-md text-center hover:bg-primary-container dark:hover:bg-dark-accent-tint transition-colors">
+                Continue with return
+              </button>
+            </div>
+
+            <!-- Reset / Try Another Reason Button -->
+            <div class="pt-2 border-t border-outline dark:border-dark-line flex items-center justify-between text-label-sm text-on-surface-variant dark:text-dark-muted">
+              <span>Step 2 of 2: Real-time save offer</span>
+              <button type="button" onclick="resetReturnFlow()" class="underline hover:text-on-surface dark:hover:text-dark-text font-medium">Reset flow</button>
+            </div>
+          </div>
+
+          <!-- Right Card: What the team gets -->
+          <article class="flex-1 min-w-0 bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="pb-2 border-b border-outline dark:border-dark-line flex items-center justify-between">
+              <h2 class="text-headline-md text-on-surface dark:text-dark-text">What the team gets</h2>
+              <span class="text-label-sm text-success dark:text-dark-ok font-semibold px-2 py-0.5 rounded bg-success-container dark:bg-dark-ok-container">Live Record</span>
+            </header>
+
+            <dl class="divide-y divide-outline dark:divide-dark-line">
+              <div class="py-2.5 first:pt-0 flex flex-col gap-0.5">
+                <dt class="text-label-md text-on-surface-variant dark:text-dark-muted">Order &amp; SKU</dt>
+                <dd class="text-body-sm text-on-surface dark:text-dark-text tabular-nums font-medium">BZ-48213 · Commuter 28L, Sage Green</dd>
+              </div>
+
+              <div class="py-2.5 flex flex-col gap-0.5">
+                <dt class="text-label-md text-on-surface-variant dark:text-dark-muted">Reason</dt>
+                <dd id="team-reason" class="text-body-sm text-on-surface dark:text-dark-text font-semibold">Laptop fit</dd>
+              </div>
+
+              <div class="py-2.5 flex flex-col gap-0.5">
+                <dt class="text-label-md text-on-surface-variant dark:text-dark-muted">Outcome</dt>
+                <dd id="team-outcome" class="text-body-sm text-success dark:text-dark-ok font-semibold">saved, no pickup</dd>
+              </div>
+
+              <div class="py-2.5 flex flex-col gap-0.5">
+                <dt class="text-label-md text-on-surface-variant dark:text-dark-muted">Ad attribution</dt>
+                <dd class="text-body-sm text-on-surface dark:text-dark-text font-medium">sample: Riya UGC, code RIYA15</dd>
+              </div>
+
+              <div class="py-2.5 last:pb-0 flex flex-col gap-0.5">
+                <dt class="text-label-md text-on-surface-variant dark:text-dark-muted">Customer type</dt>
+                <dd id="team-customer" class="text-body-sm text-on-surface-variant dark:text-dark-muted">from order history once joined</dd>
+              </div>
+            </dl>
+
+            <div class="p-3 bg-surface-subtle dark:bg-dark-subtle rounded border border-outline dark:border-dark-line text-label-md text-on-surface-variant dark:text-dark-muted flex flex-col gap-1.5">
+              <p class="font-medium text-on-surface dark:text-dark-text">Reverse logistics &amp; economics:</p>
+              <p>A kept sale saves a ₹140-180 reverse pickup <span class="font-semibold text-primary dark:text-dark-accent">✓</span> and QC only when no pickup is needed. A colour swap keeps the sale but still needs pickup and a new shipment, so it is counted separately.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Collapsed Accordion -->
+        <section aria-label="Supporting notes">
+          <details class="group bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md px-4 py-3 transition-colors">
+            <summary class="cursor-pointer text-body-md font-semibold text-on-surface dark:text-dark-text list-none flex items-center justify-between">
+              <span>Why this screen</span>
+              <span class="text-label-md text-on-surface-variant dark:text-dark-muted group-open:rotate-45 transition-transform duration-state-change font-bold text-base">+</span>
+            </summary>
+            <p class="text-body-sm text-on-surface-variant dark:text-dark-muted mt-2 pt-2 border-t border-outline dark:border-dark-line">
+              Pooja wants to know why before the return happens, and the current dropdown tells her nothing <span class="font-semibold text-primary dark:text-dark-accent">✓</span>. The list includes damaged, wrong item and “Other”, so the data can disprove our hypothesis. Bracketing (ordering two colours) gets no discount, only a flag. Free returns lifted conversion 18% <span class="font-semibold text-primary dark:text-dark-accent">✓</span>, so nothing blocks a return.
+            </p>
+          </details>
+        </section>
+      </div>
+
+      <!-- Persistent Footer Note (Exact wording from PRD & snippet) -->
+      <footer class="pt-6 pb-8 border-t border-outline dark:border-dark-line flex flex-col sm:flex-row items-center justify-between gap-2 text-label-md text-on-surface-variant dark:text-dark-muted">
+        <span>Sample data: ad-level spend, return rates, kept ROAS, swatches and the margin recovery range are illustrative.</span>
+        <span>Figures marked <span class="font-semibold text-primary dark:text-dark-accent">✓</span> come from the discovery call.</span>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Application Logic & State Controller -->
+  <script>
+    // ==========================================
+    // 1. Navigation & Screen Controller
+    // ==========================================
+    let currentScreen = 1;
+
+    function navigateTo(screenNum) {
+      currentScreen = screenNum;
+      
+      // Update screen views
+      document.querySelectorAll('.screen-view').forEach((el, idx) => {
+        if (idx + 1 === screenNum) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      // Update sidebar nav buttons
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`nav-btn-${i}`);
+        const mBtn = document.getElementById(`mobile-nav-${i}`);
+        const isActive = i === screenNum;
+
+        if (btn) {
+          btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+          if (isActive) {
+            btn.className = 'w-full text-left rounded p-2.5 transition-colors duration-state-change bg-primary-container dark:bg-dark-accent-tint text-on-primary-container dark:text-dark-accent';
+          } else {
+            btn.className = 'w-full text-left rounded p-2.5 transition-colors duration-state-change hover:bg-surface-subtle dark:hover:bg-dark-subtle text-on-surface dark:text-dark-text';
+          }
+        }
+
+        if (mBtn) {
+          if (isActive) {
+            mBtn.className = 'shrink-0 px-3 py-1.5 rounded text-label-md font-semibold bg-primary-container dark:bg-dark-accent-tint text-on-primary-container dark:text-dark-accent';
+          } else {
+            mBtn.className = 'shrink-0 px-3 py-1.5 rounded text-label-md font-medium text-on-surface-variant dark:text-dark-muted hover:bg-surface-subtle dark:hover:bg-dark-subtle';
+          }
+        }
+      }
+
+      // Sync window hash
+      const hashes = ['', 'profit-after-returns', 'promise-check', 'product-page', 'return-flow'];
+      window.location.hash = hashes[screenNum];
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Handle hash on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'promise-check') navigateTo(2);
+      else if (hash === 'product-page') navigateTo(3);
+      else if (hash === 'return-flow') navigateTo(4);
+      else navigateTo(1);
+
+      // Initialize default state
+      renderAdsTable('meta');
+      selectReturnReason('fit');
+    });
+
+    // ==========================================
+    // 2. Dark/Light Theme Controller
+    // ==========================================
+    function setTheme(theme) {
+      const root = document.documentElement;
+      const isDark = theme === 'dark';
+      if (isDark) {
+        root.classList.add('dark');
+        root.setAttribute('data-theme', 'dark');
+      } else {
+        root.classList.remove('dark');
+        root.setAttribute('data-theme', 'light');
+      }
+
+      const lightBtn = document.getElementById('theme-btn-light');
+      const darkBtn = document.getElementById('theme-btn-dark');
+      if (lightBtn && darkBtn) {
+        if (isDark) {
+          darkBtn.className = 'px-2 py-0.5 rounded-sm text-label-sm bg-surface-container dark:bg-dark-card shadow-sm text-on-surface dark:text-dark-text font-medium';
+          darkBtn.setAttribute('aria-checked', 'true');
+          lightBtn.className = 'px-2 py-0.5 rounded-sm text-label-sm text-on-surface-variant dark:text-dark-muted hover:text-on-surface';
+          lightBtn.setAttribute('aria-checked', 'false');
+        } else {
+          lightBtn.className = 'px-2 py-0.5 rounded-sm text-label-sm bg-surface-container dark:bg-dark-card shadow-sm text-on-surface dark:text-dark-text font-medium';
+          lightBtn.setAttribute('aria-checked', 'true');
+          darkBtn.className = 'px-2 py-0.5 rounded-sm text-label-sm text-on-surface-variant dark:text-dark-muted hover:text-on-surface';
+          darkBtn.setAttribute('aria-checked', 'false');
+        }
+      }
+
+      const mLabel = document.getElementById('mobile-theme-label');
+      if (mLabel) {
+        mLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      setTheme(isDark ? 'light' : 'dark');
+    }
+
+    // ==========================================
+    // 3. Screen 1: Ads Table Ranking & Calculations
+    // ==========================================
+    const adsRawData = [
+      { id: 'riya', ad: 'Riya UGC “what’s in my bag”', spend: 6.0, metaRoas: 5.0, returnRate: 42, reason: 'Fit', nextStep: 'Add 15.6″ cut, fix first' },
+      { id: 'carousel', ad: 'Agency carousel “16-inch”', spend: 4.5, metaRoas: 4.5, returnRate: 40, reason: 'Laptop fit', nextStep: 'Fix copy now' },
+      { id: 'ananya', ad: 'Ananya Dusty Rose reel', spend: 3.0, metaRoas: 3.9, returnRate: 42, reason: 'Colour', nextStep: 'Add real-colour note' },
+      { id: 'studio', ad: 'Studio static · Black', spend: 2.0, metaRoas: 3.4, returnRate: 12, reason: 'Changed mind', nextStep: 'Scale' }
+    ];
+
+    // Computed Kept ROAS: Meta ROAS × (1 - return rate / 100)
+    adsRawData.forEach(item => {
+      item.computedKeptRoas = +(item.metaRoas * (1 - item.returnRate / 100)).toFixed(2);
+    });
+
+    let currentRankingMode = 'meta';
+
+    function setRanking(mode) {
+      currentRankingMode = mode;
+      renderAdsTable(mode);
+
+      const tabMeta = document.getElementById('tab-meta');
+      const tabKept = document.getElementById('tab-kept');
+      const activeCls = 'px-3 py-1 rounded-sm text-label-md bg-primary-container dark:bg-dark-accent-tint text-on-primary-container dark:text-dark-accent font-semibold transition-colors duration-state-change';
+      const inactiveCls = 'px-3 py-1 rounded-sm text-label-md text-on-surface-variant dark:text-dark-muted hover:text-on-surface dark:hover:text-dark-text transition-colors duration-state-change';
+
+      if (mode === 'meta') {
+        tabMeta.className = activeCls;
+        tabMeta.setAttribute('aria-selected', 'true');
+        tabKept.className = inactiveCls;
+        tabKept.setAttribute('aria-selected', 'false');
+      } else {
+        tabKept.className = activeCls;
+        tabKept.setAttribute('aria-selected', 'true');
+        tabMeta.className = inactiveCls;
+        tabMeta.setAttribute('aria-selected', 'false');
+      }
+    }
+
+    function renderAdsTable(mode) {
+      const tbody = document.getElementById('ads-table-body');
+      if (!tbody) return;
+
+      if (mode === 'meta') {
+        // Ranked by Meta ROAS
+        const sorted = [...adsRawData].sort((a, b) => b.metaRoas - a.metaRoas);
+        tbody.innerHTML = sorted.map((row) => `
+          <tr class="hover:bg-surface-subtle dark:hover:bg-dark-subtle transition-colors duration-state-change">
+            <td class="px-3 py-3 text-body-md text-on-surface dark:text-dark-text font-medium">
+              ${row.ad}
+            </td>
+            <td class="px-3 py-3 text-body-md text-on-surface dark:text-dark-text text-right tabular-nums">${row.spend.toFixed(1)}</td>
+            <td class="px-3 py-3 text-body-md text-on-surface dark:text-dark-text text-right font-semibold tabular-nums">${row.metaRoas.toFixed(1)}x</td>
+            <td class="px-3 py-3 text-body-md text-on-surface-variant dark:text-dark-muted text-right tabular-nums">—</td>
+            <td class="px-3 py-3 text-body-md text-on-surface-variant dark:text-dark-muted text-right tabular-nums">—</td>
+            <td class="px-3 py-3 text-body-sm text-on-surface-variant dark:text-dark-muted">—</td>
+            <td class="px-3 py-3 text-body-sm text-primary dark:text-dark-accent font-medium">Scale (rule: above 3x)</td>
+          </tr>
+        `).join('');
+      } else {
+        // Ranked by computed Kept ROAS
+        // Acceptance criteria: Studio static, Riya, carousel, Ananya with correct arrows
+        const sorted = [...adsRawData].sort((a, b) => b.computedKeptRoas - a.computedKeptRoas);
+
+        tbody.innerHTML = sorted.map((row) => {
+          let arrowIcon = '';
+          if (row.id === 'studio') {
+            arrowIcon = '<span class="text-success dark:text-dark-ok font-bold mr-1.5" title="Ranked #4 on Meta ROAS, now #1 on Kept ROAS">▲3</span>';
+          } else {
+            arrowIcon = '<span class="text-error dark:text-dark-bad font-bold mr-1.5" title="Rank dropped">▼1</span>';
+          }
+
+          const diff = row.metaRoas - row.computedKeptRoas;
+          const keptClass = diff > 1.0 ? 'text-error dark:text-dark-bad font-semibold' : 'text-success dark:text-dark-ok font-semibold';
+          const returnClass = row.returnRate > 20 ? 'text-error dark:text-dark-bad font-semibold' : 'text-success dark:text-dark-ok font-semibold';
+          
+          let nextClass = 'text-on-surface dark:text-dark-text';
+          if (row.id === 'studio') nextClass = 'text-success dark:text-dark-ok font-semibold';
+          else if (row.id === 'carousel') nextClass = 'text-error dark:text-dark-bad font-semibold';
+
+          return `
+            <tr class="hover:bg-surface-subtle dark:hover:bg-dark-subtle transition-colors duration-state-change">
+              <td class="px-3 py-3 text-body-md text-on-surface dark:text-dark-text font-medium flex items-center">
+                ${arrowIcon}
+                <span>${row.ad}</span>
+              </td>
+              <td class="px-3 py-3 text-body-md text-on-surface dark:text-dark-text text-right tabular-nums">${row.spend.toFixed(1)}</td>
+              <td class="px-3 py-3 text-body-md text-on-surface-variant dark:text-dark-muted text-right tabular-nums">${row.metaRoas.toFixed(1)}x</td>
+              <td class="px-3 py-3 text-body-md ${keptClass} text-right tabular-nums"><b>${row.computedKeptRoas.toFixed(2)}x</b></td>
+              <td class="px-3 py-3 text-body-md ${returnClass} text-right tabular-nums">${row.returnRate}%</td>
+              <td class="px-3 py-3 text-body-sm text-on-surface-variant dark:text-dark-muted">${row.reason}</td>
+              <td class="px-3 py-3 text-body-sm ${nextClass}">${row.nextStep}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    // ==========================================
+    // 4. Screen 2: Promise Check Logic
+    // ==========================================
+    function setAdSample(text) {
+      document.getElementById('ad-copy-input').value = text;
+      checkCopy();
+    }
+
+    function checkCopy() {
+      const val = document.getElementById('ad-copy-input').value;
+      const box = document.getElementById('copy-check-result');
+      if (!box) return;
+
+      const sizeMatch = val.match(/(\d+(\.\d)?)\s*-?\s*(inch|in\b|″|")/i);
+      const is30L = /\b30\s*l\b/i.test(val);
+      const flags = [];
+
+      if (sizeMatch && parseFloat(sizeMatch[1]) > 15.6) {
+        flags.push(`Says ${sizeMatch[1]}″; spec is 15.6″ (a 16″ laptop fits but is tight). Suggested: “Fits up to 15.6-inch laptops”.`);
+      }
+      if (is30L) {
+        flags.push('“30L” is the old bag; V2 is 28L.');
+      }
+
+      if (flags.length > 0) {
+        box.className = 'p-3 rounded bg-warning-container dark:bg-dark-warn-container border border-outline dark:border-dark-line text-on-warning-container dark:text-dark-warn text-body-sm transition-all duration-state-change';
+        box.innerHTML = `<strong class="font-semibold text-warning dark:text-dark-warn">Needs product sign-off</strong> · ${flags.join(' ')}`;
+      } else {
+        box.className = 'p-3 rounded bg-success-container dark:bg-dark-ok-container border border-outline dark:border-dark-line text-on-success-container dark:text-dark-ok text-body-sm transition-all duration-state-change';
+        box.innerHTML = `<strong class="font-semibold text-success dark:text-dark-ok">Matches the spec.</strong> Cleared for approval.`;
+      }
+    }
+
+    function assignAssetFix(btn, type) {
+      const chip = document.createElement('span');
+      chip.className = 'inline-flex items-center shrink-0 px-2.5 py-0.5 rounded-full bg-warning-container dark:bg-dark-warn-container text-on-warning-container dark:text-dark-warn text-label-md font-semibold';
+      chip.textContent = 'In progress';
+
+      if (type === 'meta') {
+        const desc = document.getElementById('asset-desc-meta');
+        if (desc) desc.textContent = 'Fix assigned, due this week';
+      } else if (type === 'myntra') {
+        const desc = document.getElementById('asset-desc-myntra');
+        if (desc) desc.textContent = 'Fix assigned, due this week';
+      } else if (type === 'ugc') {
+        const desc = document.getElementById('asset-desc-ugc');
+        if (desc) desc.textContent = 'Sent to product and creative for review';
+      }
+
+      btn.replaceWith(chip);
+    }
+
+    // ==========================================
+    // 5. Screen 3: Product Page Helpers (Exact SVG Drawing)
+    // ==========================================
+    function setLaptopSize(size) {
+      const v = parseFloat(size);
+      const rect = document.getElementById('lr');
+      const rectText = document.getElementById('lr-text');
+      const verdict = document.getElementById('laptop-verdict');
+      const icon = document.getElementById('laptop-verdict-icon');
+
+      if (rect) {
+        // Calculate proportional width: clamp between min and 310
+        const calcWidth = Math.min(v * 20, 310);
+        const calcHeight = v > 16 ? 96 : 70;
+        rect.setAttribute('width', calcWidth);
+        rect.setAttribute('height', calcHeight);
+        
+        if (rectText) {
+          rectText.setAttribute('x', 24 + calcWidth / 2);
+          rectText.setAttribute('y', 40 + calcHeight / 2 + 4);
+          rectText.textContent = `${v}″ laptop`;
+        }
+      }
+
+      if (verdict) {
+        if (v <= 15.6) {
+          verdict.className = 'text-body-md text-success dark:text-dark-ok font-medium';
+          verdict.innerHTML = '<strong class="font-semibold">Fits</strong> in the padded compartment.';
+          if (icon) icon.className = 'w-3 h-3 rounded-full shrink-0 bg-success dark:bg-dark-ok';
+        } else if (v === 16) {
+          verdict.className = 'text-body-md text-warning dark:text-dark-warn font-medium';
+          verdict.innerHTML = '<strong class="font-semibold">Fits tight</strong>: the zip strains. Not recommended.';
+          if (icon) icon.className = 'w-3 h-3 rounded-full shrink-0 bg-warning dark:bg-dark-warn';
+        } else {
+          verdict.className = 'text-body-md text-error dark:text-dark-bad font-medium';
+          verdict.innerHTML = '<strong class="font-semibold">Does not fit.</strong>';
+          if (icon) icon.className = 'w-3 h-3 rounded-full shrink-0 bg-error dark:bg-dark-bad';
+        }
+      }
+
+      document.querySelectorAll('.laptop-tab').forEach(btn => {
+        const active = parseFloat(btn.dataset.size) === v;
+        btn.setAttribute('aria-selected', active);
+        if (active) {
+          btn.className = 'laptop-tab px-2.5 py-1 rounded-sm text-label-md bg-primary-container dark:bg-dark-accent-tint text-on-primary-container dark:text-dark-accent font-semibold transition-colors';
+        } else {
+          btn.className = 'laptop-tab px-2.5 py-1 rounded-sm text-label-md text-on-surface-variant dark:text-dark-muted hover:text-on-surface dark:hover:text-dark-text transition-colors';
+        }
+      });
+    }
+
+    const colourSpecs = {
+      g: { studio: '#8fa88f', daylight: '#9ba59d', note: 'Sage Green looks greyer in daylight than in our studio shots.' },
+      r: { studio: '#c98f93', daylight: '#b08a80', note: 'Dusty Rose looks browner in daylight than in our studio shots.' }
+    };
+
+    function setColour(key) {
+      const c = colourSpecs[key];
+      const sStudio = document.getElementById('swatch-studio');
+      const sDaylight = document.getElementById('swatch-daylight');
+      const cNote = document.getElementById('colour-note');
+      
+      if (sStudio) sStudio.style.backgroundColor = c.studio;
+      if (sDaylight) sDaylight.style.backgroundColor = c.daylight;
+      if (cNote) cNote.textContent = c.note;
+
+      const sageBtn = document.getElementById('colour-sage');
+      const roseBtn = document.getElementById('colour-rose');
+      const activeCls = 'px-3 py-1 rounded-sm text-label-md bg-primary-container dark:bg-dark-accent-tint text-on-primary-container dark:text-dark-accent font-semibold transition-colors';
+      const inactiveCls = 'px-3 py-1 rounded-sm text-label-md text-on-surface-variant dark:text-dark-muted hover:text-on-surface dark:hover:text-dark-text transition-colors';
+
+      if (key === 'g') {
+        sageBtn.className = activeCls;
+        sageBtn.setAttribute('aria-selected', 'true');
+        roseBtn.className = inactiveCls;
+        roseBtn.setAttribute('aria-selected', 'false');
+      } else {
+        roseBtn.className = activeCls;
+        roseBtn.setAttribute('aria-selected', 'true');
+        sageBtn.className = inactiveCls;
+        sageBtn.setAttribute('aria-selected', 'false');
+      }
+    }
+
+    // ==========================================
+    // 6. Screen 4: Return Flow State Machine
+    // ==========================================
+    let currentReturnReason = 'fit';
+
+    const returnReasonsConfig = {
+      fit: {
+        label: 'Laptop fit',
+        title: 'Before we book the pickup',
+        body: 'The 28L takes laptops up to 15.6″ in the rear padded compartment. Want to see where it goes?',
+        hasOffer: true,
+        offerButtonText: 'Show me the compartment',
+        acceptOutcome: 'saved, no pickup',
+        acceptOutcomeCls: 'text-body-sm text-success dark:text-dark-ok font-semibold',
+        acceptBody: 'Sale kept. No pickup needed. Compartment orientation verified.',
+        declineOutcome: 'returned, reason saved',
+        declineOutcomeCls: 'text-body-sm text-on-surface dark:text-dark-text font-semibold',
+        declineBody: 'Return booked. Reverse pickup scheduled for tomorrow.',
+        customerType: 'from order history once joined'
+      },
+      size: {
+        label: 'Smaller than expected',
+        title: 'Before we book the pickup',
+        body: 'The 28L is slimmer than the old bag. See it next to a person, then decide.',
+        hasOffer: true,
+        offerButtonText: 'See it on a person',
+        acceptOutcome: 'saved, no pickup',
+        acceptOutcomeCls: 'text-body-sm text-success dark:text-dark-ok font-semibold',
+        acceptBody: 'Sale kept. No pickup needed. Customer reviewed scale reference and kept the bag.',
+        declineOutcome: 'returned, reason saved',
+        declineOutcomeCls: 'text-body-sm text-on-surface dark:text-dark-text font-semibold',
+        declineBody: 'Return booked. Reverse pickup scheduled for tomorrow.',
+        customerType: 'from order history once joined'
+      },
+      col: {
+        label: 'Colour differs',
+        title: 'Before we book the pickup',
+        body: 'Sage Green reads greyer in daylight. Swap for another colour?',
+        hasOffer: true,
+        offerButtonText: 'Swap colour',
+        acceptOutcome: 'exchanged (sale kept, logistics still needed)',
+        acceptOutcomeCls: 'text-body-sm text-primary dark:text-dark-accent font-semibold',
+        acceptBody: 'Exchange started. A pickup and a new shipment are still needed; the sale is kept.',
+        declineOutcome: 'returned, reason saved',
+        declineOutcomeCls: 'text-body-sm text-on-surface dark:text-dark-text font-semibold',
+        declineBody: 'Return booked. Reverse pickup scheduled for tomorrow.',
+        customerType: 'from order history once joined'
+      },
+      two: {
+        label: 'Bracketing (flag only)',
+        title: 'Return booked',
+        body: 'Reverse pickup scheduled for tomorrow. We’ll process your refund as soon as the item is scanned.',
+        hasOffer: false,
+        outcome: 'returned, reason saved',
+        outcomeCls: 'text-body-sm text-on-surface dark:text-dark-text font-semibold',
+        customerType: 'flagged bracketing (ordered two, keeping one; no discount penalty)'
+      },
+      dmg: {
+        label: 'Damaged',
+        title: 'Return booked',
+        body: 'We are sorry! Reverse pickup scheduled for tomorrow. Replacement unit ready to ship.',
+        hasOffer: false,
+        outcome: 'returned, reason saved',
+        outcomeCls: 'text-body-sm text-error dark:text-dark-bad font-semibold',
+        customerType: 'from order history once joined'
+      },
+      wrong: {
+        label: 'Wrong item',
+        title: 'Return booked',
+        body: 'Reverse pickup is booked and the correct unit is being packed now.',
+        hasOffer: false,
+        outcome: 'returned, reason saved',
+        outcomeCls: 'text-body-sm text-warning dark:text-dark-warn font-semibold',
+        customerType: 'from order history once joined'
+      },
+      dis: {
+        label: 'Didn’t like it',
+        title: 'Return booked',
+        body: 'No questions asked! Reverse pickup scheduled for tomorrow between 10am and 2pm.',
+        hasOffer: false,
+        outcome: 'returned, reason saved',
+        outcomeCls: 'text-body-sm text-on-surface dark:text-dark-text font-semibold',
+        customerType: 'from order history once joined'
+      },
+      oth: {
+        label: 'Other',
+        title: 'Return booked',
+        body: 'Thank you for your feedback. Reverse pickup scheduled for tomorrow.',
+        hasOffer: false,
+        outcome: 'returned, reason saved',
+        outcomeCls: 'text-body-sm text-on-surface dark:text-dark-text font-semibold',
+        customerType: 'from order history once joined'
+      }
+    };
+
+    function selectReturnReason(reasonKey) {
+      currentReturnReason = reasonKey;
+      const cfg = returnReasonsConfig[reasonKey];
+
+      // Update button highlights on Phone 1
+      document.querySelectorAll('.reason-choice-btn').forEach(btn => {
+        btn.className = 'reason-choice-btn w-full text-left px-3 py-2 rounded border border-outline dark:border-dark-line bg-surface-container dark:bg-dark-card hover:bg-surface-subtle dark:hover:bg-dark-subtle text-body-sm text-on-surface dark:text-dark-text transition-colors';
+      });
+      const activeBtn = document.getElementById(`reason-btn-${reasonKey}`);
+      if (activeBtn) {
+        activeBtn.className = 'reason-choice-btn w-full text-left px-3 py-2 rounded border border-primary dark:border-dark-accent bg-primary-container dark:bg-dark-accent-tint text-body-sm text-on-surface dark:text-dark-text font-medium transition-colors';
+      }
+
+      // Update Phone 2
+      const titleEl = document.getElementById('phone2-title');
+      const bodyEl = document.getElementById('phone2-body');
+      const actionsEl = document.getElementById('phone2-actions');
+
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (bodyEl) bodyEl.textContent = cfg.body;
+
+      // Update Right Team card
+      const teamReason = document.getElementById('team-reason');
+      const teamOutcome = document.getElementById('team-outcome');
+      const teamCustomer = document.getElementById('team-customer');
+
+      if (teamReason) teamReason.textContent = cfg.label;
+      if (teamCustomer) teamCustomer.textContent = cfg.customerType;
+
+      if (cfg.hasOffer) {
+        if (teamOutcome) {
+          teamOutcome.textContent = 'offer shown, pending decision';
+          teamOutcome.className = 'text-body-sm text-warning dark:text-dark-warn font-semibold';
+        }
+        actionsEl.innerHTML = `
+          <button type="button" onclick="handleOfferAccept()" class="w-full px-3 py-2.5 rounded border border-primary dark:border-dark-accent bg-surface-container dark:bg-dark-card text-primary dark:text-dark-accent font-semibold text-label-md text-center hover:bg-primary-container dark:hover:bg-dark-accent-tint transition-colors">
+            ${cfg.offerButtonText}
+          </button>
+          <button type="button" onclick="handleOfferDecline()" class="w-full px-3 py-2.5 rounded border border-primary dark:border-dark-accent bg-surface-container dark:bg-dark-card text-primary dark:text-dark-accent font-semibold text-label-md text-center hover:bg-primary-container dark:hover:bg-dark-accent-tint transition-colors">
+            Continue with return
+          </button>
+        `;
+      } else {
+        if (teamOutcome) {
+          teamOutcome.textContent = cfg.outcome;
+          teamOutcome.className = cfg.outcomeCls;
+        }
+        actionsEl.innerHTML = `
+          <div class="p-3 bg-surface-subtle dark:bg-dark-subtle rounded text-label-md text-on-surface-variant dark:text-dark-muted text-center font-medium">
+            Pickup confirmed · ID: PKP-9842
+          </div>
+          <button type="button" onclick="resetReturnFlow()" class="w-full px-3 py-2 rounded border border-outline dark:border-dark-line text-label-md text-on-surface dark:text-dark-text hover:bg-surface-subtle dark:hover:bg-dark-subtle transition-colors">
+            Try another reason
+          </button>
+        `;
+      }
+    }
+
+    function handleOfferAccept() {
+      const cfg = returnReasonsConfig[currentReturnReason];
+      const titleEl = document.getElementById('phone2-title');
+      const bodyEl = document.getElementById('phone2-body');
+      const actionsEl = document.getElementById('phone2-actions');
+      const teamOutcome = document.getElementById('team-outcome');
+
+      if (titleEl) titleEl.textContent = 'Sale kept!';
+      if (bodyEl) bodyEl.textContent = cfg.acceptBody;
+      if (teamOutcome) {
+        teamOutcome.textContent = cfg.acceptOutcome;
+        teamOutcome.className = cfg.acceptOutcomeCls;
+      }
+
+      actionsEl.innerHTML = `
+        <div class="p-3 rounded bg-success-container dark:bg-dark-ok-container text-on-success-container dark:text-dark-ok text-body-sm font-semibold text-center">
+          ✓ ${cfg.acceptOutcome}
+        </div>
+        <button type="button" onclick="resetReturnFlow()" class="w-full px-3 py-2 rounded border border-outline dark:border-dark-line text-label-md text-on-surface dark:text-dark-text hover:bg-surface-subtle dark:hover:bg-dark-subtle transition-colors">
+          Try again
+        </button>
+      `;
+    }
+
+    function handleOfferDecline() {
+      const cfg = returnReasonsConfig[currentReturnReason];
+      const titleEl = document.getElementById('phone2-title');
+      const bodyEl = document.getElementById('phone2-body');
+      const actionsEl = document.getElementById('phone2-actions');
+      const teamOutcome = document.getElementById('team-outcome');
+
+      if (titleEl) titleEl.textContent = 'Return booked';
+      if (bodyEl) bodyEl.textContent = cfg.declineBody;
+      if (teamOutcome) {
+        teamOutcome.textContent = cfg.declineOutcome;
+        teamOutcome.className = cfg.declineOutcomeCls;
+      }
+
+      actionsEl.innerHTML = `
+        <div class="p-3 rounded bg-surface-subtle dark:bg-dark-subtle text-on-surface-variant dark:text-dark-muted text-body-sm font-medium text-center">
+          Pickup scheduled for tomorrow
+        </div>
+        <button type="button" onclick="resetReturnFlow()" class="w-full px-3 py-2 rounded border border-outline dark:border-dark-line text-label-md text-on-surface dark:text-dark-text hover:bg-surface-subtle dark:hover:bg-dark-subtle transition-colors">
+          Try again
+        </button>
+      `;
+    }
+
+    function resetReturnFlow() {
+      selectReturnReason('fit');
+    }
+  </script>
+</body>
+</html>

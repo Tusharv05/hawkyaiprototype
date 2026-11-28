@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Return flow — Hawky for Breltz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#0F5C6E',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#D9EEF2',
+            'on-primary-container': '#0F5C6E',
+            'banner-surface': '#EAF4F6',
+            'on-banner-surface': '#14202B',
+            'surface': '#F6F7F8',
+            'on-surface': '#14202B',
+            'surface-container': '#FFFFFF',
+            'on-surface-container': '#14202B',
+            'surface-subtle': '#F1F4F6',
+            'on-surface-subtle': '#5D6B78',
+            'on-surface-variant': '#5D6B78',
+            'outline': '#E2E6EA',
+            'outline-strong': '#CBD2D9',
+            'error': '#B3261E',
+            'on-error': '#FFFFFF',
+            'error-container': '#FCE8E6',
+            'on-error-container': '#8C1D18',
+            'success': '#1D7A4D',
+            'on-success': '#FFFFFF',
+            'success-container': '#E6F4EC',
+            'on-success-container': '#145937',
+            'warning': '#A06A00',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3DC',
+            'on-warning-container': '#7A5000',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '14px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '24px',
+            'page-margin': '28px',
+          },
+          fontFamily: {
+            'sans': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['21px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'kpi-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-sans antialiased min-h-screen flex flex-col md:flex-row">
+  <!-- Fixed Left Sidebar (230px) -->
+  <aside style="width: 230px; min-width: 230px;" class="min-h-screen bg-surface-container border-r border-outline p-gutter-lg flex flex-col gap-gutter-xl shrink-0">
+    <div class="px-2 pt-1 flex flex-col gap-gutter-xs">
+      <div class="font-headline text-headline-md text-on-surface tracking-tight">
+        Hawky <span class="text-primary">for Breltz</span>
+      </div>
+      <p class="text-label-md text-on-surface-variant">Promise-to-Product Fit</p>
+    </div>
+
+    <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs flex-1">
+      <a href="../profit-after-returns/ProfitAfterReturns.html" class="block rounded p-2.5 hover:bg-surface-subtle transition-colors duration-state-change">
+        <div class="text-body-md font-semibold text-on-surface leading-tight">1 Profit after returns</div>
+        <div class="text-label-md text-on-surface-variant mt-0.5">Monday view, Aditya and Sneha</div>
+      </a>
+
+      <a href="../promise-check/PromiseCheck.html" class="block rounded p-2.5 hover:bg-surface-subtle transition-colors duration-state-change">
+        <div class="text-body-md font-semibold text-on-surface leading-tight">2 Promise check</div>
+        <div class="text-label-md text-on-surface-variant mt-0.5">Ads vs product, Sneha and agency</div>
+      </a>
+
+      <a href="../product-page/ProductPage.html" class="block rounded p-2.5 hover:bg-surface-subtle transition-colors duration-state-change">
+        <div class="text-body-md font-semibold text-on-surface leading-tight">3 Product page</div>
+        <div class="text-label-md text-on-surface-variant mt-0.5">Before purchase, customer</div>
+      </a>
+
+      <a href="../return-flow/ReturnFlow.html" aria-current="page" class="block rounded p-2.5 bg-primary-container transition-colors duration-state-change">
+        <div class="text-body-md font-semibold text-on-surface leading-tight">4 Return flow</div>
+        <div class="text-label-md text-on-surface-variant mt-0.5">At return, Pooja</div>
+      </a>
+    </nav>
+
+    <div class="pt-2 border-t border-outline flex flex-col gap-1">
+      <a href="../index.html" class="text-label-md text-primary hover:underline font-medium">← Open unified dashboard</a>
+      <span class="text-label-sm text-on-surface-variant">Breltz Bags · ₹38 Cr D2C</span>
+    </div>
+  </aside>
+
+  <!-- Main Content (max-width 1040px) -->
+  <main class="flex-1 min-w-0 p-4 sm:p-page-margin">
+    <div style="max-width: 1040px;" class="mx-auto flex flex-col gap-gutter-md">
+      <!-- Top Prototype Banner -->
+      <div role="note" class="bg-banner-surface border border-outline rounded-md px-4 py-2.5 text-body-sm text-on-banner-surface">
+        <strong>Illustrative prototype.</strong> Figures marked <span class="font-semibold text-primary">✓</span> come from the discovery call. Ad-level spend, return rates and kept ROAS are sample values until the pilot joins ad, order and return records.
+      </div>
+
+      <!-- Page Header -->
+      <header class="flex flex-col gap-gutter-xs pt-1">
+        <h1 class="text-headline-lg text-on-surface">Save the sale where it can be saved, and learn why when it can’t</h1>
+        <p class="text-body-sm text-on-surface-variant">The reason is asked once, with the full set of options, and only some reasons get an offer. Both choices carry equal weight.</p>
+      </header>
+
+      <!-- Two Phone Mock-ups + Right Card -->
+      <section aria-label="Customer return flow and team record" class="flex flex-wrap xl:flex-nowrap items-start gap-gutter-md">
+        <!-- Phone 1: Return request (340px wide, 30px corners, dark 8px bezel) -->
+        <div style="width: 340px; min-width: 340px; border-radius: 30px; border-width: 8px;" class="border-on-surface bg-surface-container p-gutter-lg flex flex-col gap-gutter-md shrink-0 shadow-lg">
+          <div class="flex flex-col gap-0.5 pb-2 border-b border-outline">
+            <h2 class="text-headline-md text-on-surface">Return request</h2>
+            <p class="text-body-sm text-on-surface-variant">Commuter 28L · Sage Green</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <p class="text-label-md text-on-surface font-semibold">Main reason?</p>
+            <div class="flex flex-col gap-1.5" id="reasons-list">
+              <button type="button" onclick="selectReason('fit')" id="r-fit" class="w-full text-left px-3 py-2 rounded border border-primary bg-primary-container text-body-sm text-on-surface font-medium">
+                My laptop doesn’t fit properly
+              </button>
+              <button type="button" onclick="selectReason('size')" id="r-size" class="w-full text-left px-3 py-2 rounded border border-outline bg-surface-container hover:bg-surface-subtle text-body-sm text-on-surface transition-colors">
+                It’s smaller than I expected
+              </button>
+              <button type="button" onclick="selectReason('col')" id="r-col" class="w-full text-left px-3 py-2 rounded border border-outline bg-surface-container hover:bg-surface-subtle text-body-sm text-on-surface transition-colors">
+                The colour differs from the pictures
+              </button>
+              <button type="button" onclick="selectReason('two')" id="r-two" class="w-full text-left px-3 py-2 rounded border border-outline bg-surface-container hover:bg-surface-subtle text-body-sm text-on-surface transition-colors">
+                I ordered two and am keeping one
+              </button>
+              <button type="button" onclick="selectReason('dmg')" id="r-dmg" class="w-full text-left px-3 py-2 rounded border border-outline bg-surface-container hover:bg-surface-subtle text-body-sm text-on-surface transition-colors">
+                Received damaged
+              </button>
+              <button type="button" onclick="selectReason('wrong')" id="r-wrong" class="w-full text-left px-3 py-2 rounded border border-outline bg-surface-container hover:bg-surface-subtle text-body-sm text-on-surface transition-colors">
+                Wrong item received
+              </button>
+              <button type="button" onclick="selectReason('dis')" id="r-dis" class="w-full text-left px-3 py-2 rounded border border-outline bg-surface-container hover:bg-surface-subtle text-body-sm text-on-surface transition-colors">
+                I didn’t like it
+              </button>
+              <button type="button" onclick="selectReason('oth')" id="r-oth" class="w-full text-left px-3 py-2 rounded border border-outline bg-surface-container hover:bg-surface-subtle text-body-sm text-on-surface transition-colors">
+                Other (tell us more)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone 2: Follow-up state -->
+        <div style="width: 340px; min-width: 340px; border-radius: 30px; border-width: 8px;" class="border-on-surface bg-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md shrink-0 shadow-lg min-h-[460px]">
+          <div>
+            <div class="flex flex-col gap-0.5 pb-2 border-b border-outline">
+              <span class="text-label-md text-on-surface-variant">Commuter 28L · Sage Green</span>
+              <h2 id="p2-title" class="text-headline-md text-on-surface">Before we book the pickup</h2>
+            </div>
+
+            <p id="p2-body" class="text-body-md text-on-surface pt-3">
+              The 28L takes laptops up to 15.6″ in the rear padded compartment. Want to see where it goes?
+            </p>
+          </div>
+
+          <div id="p2-buttons" class="flex flex-col gap-2 pt-2">
+            <button type="button" onclick="acceptOffer()" class="w-full px-3 py-2.5 rounded border border-primary bg-surface-container text-primary font-semibold text-label-md text-center hover:bg-primary-container transition-colors">
+              Show me the compartment
+            </button>
+            <button type="button" onclick="declineOffer()" class="w-full px-3 py-2.5 rounded border border-primary bg-surface-container text-primary font-semibold text-label-md text-center hover:bg-primary-container transition-colors">
+              Continue with return
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Card: What the team gets -->
+        <article class="flex-1 min-w-0 bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="pb-2 border-b border-outline">
+            <h2 class="text-headline-md text-on-surface">What the team gets</h2>
+          </header>
+
+          <dl class="divide-y divide-outline">
+            <div class="py-2 first:pt-0 flex flex-col gap-0.5">
+              <dt class="text-label-md text-on-surface-variant">Order &amp; SKU</dt>
+              <dd class="text-body-sm text-on-surface tabular-nums font-medium">BZ-48213 · Commuter 28L, Sage Green</dd>
+            </div>
+            <div class="py-2 flex flex-col gap-0.5">
+              <dt class="text-label-md text-on-surface-variant">Reason</dt>
+              <dd id="t-reason" class="text-body-sm text-on-surface font-semibold">Laptop fit</dd>
+            </div>
+            <div class="py-2 flex flex-col gap-0.5">
+              <dt class="text-label-md text-on-surface-variant">Outcome</dt>
+              <dd id="t-outcome" class="text-body-sm text-success font-semibold">saved, no pickup</dd>
+            </div>
+            <div class="py-2 flex flex-col gap-0.5">
+              <dt class="text-label-md text-on-surface-variant">Ad</dt>
+              <dd class="text-body-sm text-on-surface font-medium">sample: Riya UGC, code RIYA15</dd>
+            </div>
+            <div class="py-2 last:pb-0 flex flex-col gap-0.5">
+              <dt class="text-label-md text-on-surface-variant">Customer type</dt>
+              <dd id="t-customer" class="text-body-sm text-on-surface-variant">from order history once joined</dd>
+            </div>
+          </dl>
+
+          <p class="text-label-md text-on-surface-variant pt-3 border-t border-outline">
+            A kept sale saves a ₹140-180 reverse pickup <span class="font-semibold text-primary">✓</span> and QC only when no pickup is needed. A colour swap keeps the sale but still needs pickup and a new shipment, so it is counted separately.
+          </p>
+        </article>
+      </section>
+
+      <!-- Collapsed Accordion -->
+      <section aria-label="Supporting notes">
+        <details class="bg-surface-container border border-outline rounded-md px-4 py-3">
+          <summary class="cursor-pointer text-body-md font-semibold text-on-surface list-none flex items-center justify-between">
+            <span>Why this screen</span>
+            <span class="text-label-md text-on-surface-variant font-bold">+</span>
+          </summary>
+          <p class="text-body-sm text-on-surface-variant mt-2 pt-2 border-t border-outline">
+            Pooja wants to know why before the return happens, and the current dropdown tells her nothing <span class="font-semibold text-primary">✓</span>. The list includes damaged, wrong item and “Other”, so the data can disprove our hypothesis. Bracketing (ordering two colours) gets no discount, only a flag. Free returns lifted conversion 18% <span class="font-semibold text-primary">✓</span>, so nothing blocks a return.
+          </p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let current = 'fit';
+    const configs = {
+      fit: {
+        reason: 'Laptop fit',
+        title: 'Before we book the pickup',
+        body: 'The 28L takes laptops up to 15.6″ in the rear padded compartment. Want to see where it goes?',
+        btn1: 'Show me the compartment',
+        acceptText: 'Sale kept. No pickup needed.',
+        acceptOutcome: 'saved, no pickup',
+        customer: 'from order history once joined'
+      },
+      size: {
+        reason: 'Smaller than expected',
+        title: 'Before we book the pickup',
+        body: 'The 28L is slimmer than the old bag. See it next to a person, then decide.',
+        btn1: 'See it on a person',
+        acceptText: 'Sale kept. No pickup needed.',
+        acceptOutcome: 'saved, no pickup',
+        customer: 'from order history once joined'
+      },
+      col: {
+        reason: 'Colour differs',
+        title: 'Before we book the pickup',
+        body: 'Sage Green reads greyer in daylight. Swap for another colour?',
+        btn1: 'Swap colour',
+        acceptText: 'Exchange started. A pickup and a new shipment are still needed; the sale is kept.',
+        acceptOutcome: 'exchanged (sale kept, logistics still needed)',
+        customer: 'from order history once joined'
+      },
+      two: {
+        reason: 'Bracketing (flag only)',
+        title: 'Return booked',
+        body: 'Reverse pickup scheduled for tomorrow. We will process your refund once scanned.',
+        outcome: 'returned, reason saved',
+        customer: 'flagged bracketing (ordered two, keeping one; no discount penalty)'
+      },
+      dmg: {
+        reason: 'Damaged',
+        title: 'Return booked',
+        body: 'We are sorry! Reverse pickup scheduled for tomorrow. Replacement unit ready to ship.',
+        outcome: 'returned, reason saved',
+        customer: 'from order history once joined'
+      },
+      wrong: {
+        reason: 'Wrong item',
+        title: 'Return booked',
+        body: 'Reverse pickup is booked and the correct unit is being packed now.',
+        outcome: 'returned, reason saved',
+        customer: 'from order history once joined'
+      },
+      dis: {
+        reason: 'Didn’t like it',
+        title: 'Return booked',
+        body: 'No questions asked! Reverse pickup scheduled for tomorrow between 10am and 2pm.',
+        outcome: 'returned, reason saved',
+        customer: 'from order history once joined'
+      },
+      oth: {
+        reason: 'Other',
+        title: 'Return booked',
+        body: 'Thank you for your feedback. Reverse pickup scheduled for tomorrow.',
+        outcome: 'returned, reason saved',
+        customer: 'from order history once joined'
+      }
+    };
+
+    function selectReason(k) {
+      current = k;
+      const c = configs[k];
+      document.querySelectorAll('#reasons-list button').forEach(b => {
+        b.className = 'w-full text-left px-3 py-2 rounded border border-outline bg-surface-container hover:bg-surface-subtle text-body-sm text-on-surface transition-colors';
+      });
+      document.getElementById('r-' + k).className = 'w-full text-left px-3 py-2 rounded border border-primary bg-primary-container text-body-sm text-on-surface font-medium';
+
+      document.getElementById('p2-title').textContent = c.title;
+      document.getElementById('p2-body').textContent = c.body;
+      document.getElementById('t-reason').textContent = c.reason;
+      document.getElementById('t-customer').textContent = c.customer;
+
+      const p2Btns = document.getElementById('p2-buttons');
+      if (k === 'fit' || k === 'size' || k === 'col') {
+        document.getElementById('t-outcome').textContent = c.acceptOutcome;
+        document.getElementById('t-outcome').className = 'text-body-sm text-success font-semibold';
+        p2Btns.innerHTML = `
+          <button type="button" onclick="acceptOffer()" class="w-full px-3 py-2.5 rounded border border-primary bg-surface-container text-primary font-semibold text-label-md text-center hover:bg-primary-container transition-colors">
+            ${c.btn1}
+          </button>
+          <button type="button" onclick="declineOffer()" class="w-full px-3 py-2.5 rounded border border-primary bg-surface-container text-primary font-semibold text-label-md text-center hover:bg-primary-container transition-colors">
+            Continue with return
+          </button>
+        `;
+      } else {
+        document.getElementById('t-outcome').textContent = c.outcome;
+        document.getElementById('t-outcome').className = 'text-body-sm text-on-surface font-semibold';
+        p2Btns.innerHTML = `
+          <div class="p-3 bg-surface-subtle rounded text-label-md text-on-surface-variant text-center font-medium">
+            Pickup confirmed · ID: PKP-9842
+          </div>
+          <button type="button" onclick="selectReason('fit')" class="w-full px-3 py-2 rounded border border-outline text-label-md text-on-surface hover:bg-surface-subtle transition-colors">
+            Try another reason
+          </button>
+        `;
+      }
+    }
+
+    function acceptOffer() {
+      const c = configs[current];
+      document.getElementById('p2-title').textContent = 'Sale kept!';
+      document.getElementById('p2-body').textContent = c.acceptText;
+      document.getElementById('t-outcome').textContent = c.acceptOutcome;
+      document.getElementById('t-outcome').className = 'text-body-sm text-success font-semibold';
+      document.getElementById('p2-buttons').innerHTML = `
+        <div class="p-3 rounded bg-success-container text-on-success-container text-body-sm font-semibold text-center">
+          ✓ ${c.acceptOutcome}
+        </div>
+        <button type="button" onclick="selectReason('fit')" class="w-full px-3 py-2 rounded border border-outline text-label-md text-on-surface hover:bg-surface-subtle transition-colors">
+          Try again
+        </button>
+      `;
+    }
+
+    function declineOffer() {
+      document.getElementById('p2-title').textContent = 'Return booked';
+      document.getElementById('p2-body').textContent = 'Reverse pickup scheduled for tomorrow.';
+      document.getElementById('t-outcome').textContent = 'returned, reason saved';
+      document.getElementById('t-outcome').className = 'text-body-sm text-on-surface font-semibold';
+      document.getElementById('p2-buttons').innerHTML = `
+        <div class="p-3 rounded bg-surface-subtle text-on-surface-variant text-body-sm font-medium text-center">
+          Pickup scheduled for tomorrow
+        </div>
+        <button type="button" onclick="selectReason('fit')" class="w-full px-3 py-2 rounded border border-outline text-label-md text-on-surface hover:bg-surface-subtle transition-colors">
+          Try again
+        </button>
+      `;
+    }
+  </script>
+</body>
+</html>

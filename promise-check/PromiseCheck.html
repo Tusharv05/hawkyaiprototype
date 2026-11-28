@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Promise check — Hawky for Breltz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#0F5C6E',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#D9EEF2',
+            'on-primary-container': '#0F5C6E',
+            'banner-surface': '#EAF4F6',
+            'on-banner-surface': '#14202B',
+            'surface': '#F6F7F8',
+            'on-surface': '#14202B',
+            'surface-container': '#FFFFFF',
+            'on-surface-container': '#14202B',
+            'surface-subtle': '#F1F4F6',
+            'on-surface-subtle': '#5D6B78',
+            'on-surface-variant': '#5D6B78',
+            'outline': '#E2E6EA',
+            'outline-strong': '#CBD2D9',
+            'error': '#B3261E',
+            'on-error': '#FFFFFF',
+            'error-container': '#FCE8E6',
+            'on-error-container': '#8C1D18',
+            'success': '#1D7A4D',
+            'on-success': '#FFFFFF',
+            'success-container': '#E6F4EC',
+            'on-success-container': '#145937',
+            'warning': '#A06A00',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3DC',
+            'on-warning-container': '#7A5000',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '14px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '24px',
+            'page-margin': '28px',
+          },
+          fontFamily: {
+            'sans': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['21px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'kpi-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-sans antialiased min-h-screen flex flex-col md:flex-row">
+  <!-- Fixed Left Sidebar (230px) -->
+  <aside style="width: 230px; min-width: 230px;" class="min-h-screen bg-surface-container border-r border-outline p-gutter-lg flex flex-col gap-gutter-xl shrink-0">
+    <div class="px-2 pt-1 flex flex-col gap-gutter-xs">
+      <div class="font-headline text-headline-md text-on-surface tracking-tight">
+        Hawky <span class="text-primary">for Breltz</span>
+      </div>
+      <p class="text-label-md text-on-surface-variant">Promise-to-Product Fit</p>
+    </div>
+
+    <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs flex-1">
+      <a href="../profit-after-returns/ProfitAfterReturns.html" class="block rounded p-2.5 hover:bg-surface-subtle transition-colors duration-state-change">
+        <div class="text-body-md font-semibold text-on-surface leading-tight">1 Profit after returns</div>
+        <div class="text-label-md text-on-surface-variant mt-0.5">Monday view, Aditya and Sneha</div>
+      </a>
+
+      <a href="../promise-check/PromiseCheck.html" aria-current="page" class="block rounded p-2.5 bg-primary-container transition-colors duration-state-change">
+        <div class="text-body-md font-semibold text-on-surface leading-tight">2 Promise check</div>
+        <div class="text-label-md text-on-surface-variant mt-0.5">Ads vs product, Sneha and agency</div>
+      </a>
+
+      <a href="../product-page/ProductPage.html" class="block rounded p-2.5 hover:bg-surface-subtle transition-colors duration-state-change">
+        <div class="text-body-md font-semibold text-on-surface leading-tight">3 Product page</div>
+        <div class="text-label-md text-on-surface-variant mt-0.5">Before purchase, customer</div>
+      </a>
+
+      <a href="../return-flow/ReturnFlow.html" class="block rounded p-2.5 hover:bg-surface-subtle transition-colors duration-state-change">
+        <div class="text-body-md font-semibold text-on-surface leading-tight">4 Return flow</div>
+        <div class="text-label-md text-on-surface-variant mt-0.5">At return, Pooja</div>
+      </a>
+    </nav>
+
+    <div class="pt-2 border-t border-outline flex flex-col gap-1">
+      <a href="../index.html" class="text-label-md text-primary hover:underline font-medium">← Open unified dashboard</a>
+      <span class="text-label-sm text-on-surface-variant">Breltz Bags · ₹38 Cr D2C</span>
+    </div>
+  </aside>
+
+  <!-- Main Content (max-width 1040px) -->
+  <main class="flex-1 min-w-0 p-4 sm:p-page-margin">
+    <div style="max-width: 1040px;" class="mx-auto flex flex-col gap-gutter-md">
+      <!-- Top Prototype Banner -->
+      <div role="note" class="bg-banner-surface border border-outline rounded-md px-4 py-2.5 text-body-sm text-on-banner-surface">
+        <strong>Illustrative prototype.</strong> Figures marked <span class="font-semibold text-primary">✓</span> come from the discovery call. Ad-level spend, return rates and kept ROAS are sample values until the pilot joins ad, order and return records.
+      </div>
+
+      <!-- Page Header -->
+      <header class="flex flex-col gap-gutter-xs pt-1">
+        <h1 class="text-headline-lg text-on-surface">Catch the mismatch before the ad goes live</h1>
+        <p class="text-body-sm text-on-surface-variant">One spec for the Commuter 28L (V2, launched in February, officially 15.6″ laptops). Every ad, listing and page is checked against it.</p>
+      </header>
+
+      <!-- Two Cards Side by Side -->
+      <section aria-label="Ad copy check and live assets" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-stretch">
+        <!-- Left Card: Check ad copy -->
+        <article class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="text-headline-md text-on-surface">Check ad copy</h2>
+            <p class="text-body-sm text-on-surface-variant">Today copy is approved on a WhatsApp group with no product check <span class="font-semibold text-primary">✓</span>. In the pilot this check runs inside that group.</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <label for="ad-copy-input" class="text-label-md text-on-surface-variant">Draft ad or listing line</label>
+            <input id="ad-copy-input" type="text" value="Fits up to 16-inch laptops" oninput="checkCopy()" class="w-full rounded border border-outline-strong bg-surface-container px-3 py-2 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <div>
+              <button type="button" onclick="checkCopy()" class="px-4 py-2 rounded bg-primary text-on-primary text-label-md font-semibold hover:opacity-90 transition-opacity">
+                Check against spec
+              </button>
+            </div>
+          </div>
+
+          <div id="copy-check-result" role="status" aria-live="polite" class="p-3 rounded bg-warning-container border border-outline text-on-warning-container text-body-sm">
+            <strong class="font-semibold text-warning">Needs product sign-off</strong> · Says 16″; spec is 15.6″ (a 16″ laptop fits but is tight). Suggested: “Fits up to 15.6-inch laptops”.
+          </div>
+        </article>
+
+        <!-- Right Card: Live assets today -->
+        <article class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+          <header>
+            <h2 class="text-headline-md text-on-surface">Live assets today</h2>
+          </header>
+
+          <div class="divide-y divide-outline">
+            <!-- Row 1: Website product page -->
+            <div class="py-3 first:pt-0 flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <span class="text-body-md font-semibold text-on-surface">Website product page</span>
+                <span class="text-body-sm text-on-surface-variant">In sync</span>
+              </div>
+              <span role="status" class="inline-flex items-center shrink-0 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md font-semibold">
+                OK
+              </span>
+            </div>
+
+            <!-- Row 2: Meta carousel -->
+            <div class="py-3 flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <span class="text-body-md font-semibold text-on-surface">Meta carousel</span>
+                <span class="text-body-sm text-on-surface-variant" id="meta-desc">Says “16-inch”, spec is 15.6″</span>
+              </div>
+              <button type="button" onclick="markInProgress(this, 'meta')" class="shrink-0 px-3 py-1.5 rounded bg-surface-container border border-outline text-label-md text-on-surface hover:bg-surface-subtle transition-colors">
+                Assign fix
+              </button>
+            </div>
+
+            <!-- Row 3: Myntra listing -->
+            <div class="py-3 flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <span class="text-body-md font-semibold text-on-surface">Myntra listing</span>
+                <span class="text-body-sm text-on-surface-variant" id="myntra-desc">May show old sleeve photos and “30L” (to confirm)</span>
+              </div>
+              <button type="button" onclick="markInProgress(this, 'myntra')" class="shrink-0 px-3 py-1.5 rounded bg-surface-container border border-outline text-label-md text-on-surface hover:bg-surface-subtle transition-colors">
+                Assign fix
+              </button>
+            </div>
+
+            <!-- Row 4: Amazon listing -->
+            <div class="py-3 flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <span class="text-body-md font-semibold text-on-surface">Amazon listing</span>
+                <span class="text-body-sm text-on-surface-variant">In sync, has scale image and reviews</span>
+              </div>
+              <span role="status" class="inline-flex items-center shrink-0 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md font-semibold">
+                OK
+              </span>
+            </div>
+
+            <!-- Row 5: Top UGC video -->
+            <div class="py-3 last:pb-0 flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <span class="text-body-md font-semibold text-on-surface">Top UGC video</span>
+                <span class="text-body-sm text-on-surface-variant" id="ugc-desc">Frame check: laptop looks about 13″ on a petite creator, no caveat (to confirm)</span>
+              </div>
+              <button type="button" onclick="markInProgress(this, 'ugc')" class="shrink-0 px-3 py-1.5 rounded bg-surface-container border border-outline text-label-md text-on-surface hover:bg-surface-subtle transition-colors">
+                Send for review
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Collapsed Accordion -->
+      <section aria-label="Supporting notes">
+        <details class="bg-surface-container border border-outline rounded-md px-4 py-3">
+          <summary class="cursor-pointer text-body-md font-semibold text-on-surface list-none flex items-center justify-between">
+            <span>Why this screen</span>
+            <span class="text-label-md text-on-surface-variant font-bold">+</span>
+          </summary>
+          <p class="text-body-sm text-on-surface-variant mt-2 pt-2 border-t border-outline">
+            V2 is slimmer and officially 15.6″, but in March the agency rewrote the overlay to “16-inch”. A 16″ laptop goes in but is tight, so the check asks for product sign-off instead of a hard block. The best-performing video probably shows a 13″ laptop on a petite creator, which text checks cannot catch, so video frames are tagged and sent to a human.
+          </p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function checkCopy() {
+      const val = document.getElementById('ad-copy-input').value.trim();
+      const box = document.getElementById('copy-check-result');
+      const sizeMatch = val.match(/(\d+(\.\d)?)\s*-?\s*(inch|in\b|″|")/i);
+      const is30L = /\b30\s*l\b/i.test(val);
+      const flags = [];
+
+      if (sizeMatch && parseFloat(sizeMatch[1]) > 15.6) {
+        flags.push(`Says ${sizeMatch[1]}″; spec is 15.6″ (a 16″ laptop fits but is tight). Suggested: “Fits up to 15.6-inch laptops”.`);
+      }
+      if (is30L) {
+        flags.push('“30L” is the old bag; V2 is 28L.');
+      }
+
+      if (flags.length > 0) {
+        box.className = 'p-3 rounded bg-warning-container border border-outline text-on-warning-container text-body-sm';
+        box.innerHTML = `<strong class="font-semibold text-warning">Needs product sign-off</strong> · ${flags.join(' ')}`;
+      } else {
+        box.className = 'p-3 rounded bg-success-container border border-outline text-on-success-container text-body-sm';
+        box.innerHTML = `<strong class="font-semibold text-success">Matches the spec.</strong> Cleared for approval.`;
+      }
+    }
+
+    function markInProgress(btn, key) {
+      if (key === 'meta' || key === 'myntra') {
+        const el = document.getElementById(key + '-desc');
+        if (el) el.textContent = 'Fix assigned, due this week';
+      } else if (key === 'ugc') {
+        const el = document.getElementById('ugc-desc');
+        if (el) el.textContent = 'Sent to product and creative for review';
+      }
+      const chip = document.createElement('span');
+      chip.className = 'inline-flex items-center shrink-0 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-md font-semibold';
+      chip.textContent = 'In progress';
+      btn.replaceWith(chip);
+    }
+  </script>
+</body>
+</html>

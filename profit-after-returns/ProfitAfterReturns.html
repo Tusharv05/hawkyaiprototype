@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Profit after returns — Hawky for Breltz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#0F5C6E',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#D9EEF2',
+            'on-primary-container': '#0F5C6E',
+            'banner-surface': '#EAF4F6',
+            'on-banner-surface': '#14202B',
+            'surface': '#F6F7F8',
+            'on-surface': '#14202B',
+            'surface-container': '#FFFFFF',
+            'on-surface-container': '#14202B',
+            'surface-subtle': '#F1F4F6',
+            'on-surface-subtle': '#5D6B78',
+            'on-surface-variant': '#5D6B78',
+            'outline': '#E2E6EA',
+            'outline-strong': '#CBD2D9',
+            'error': '#B3261E',
+            'on-error': '#FFFFFF',
+            'error-container': '#FCE8E6',
+            'on-error-container': '#8C1D18',
+            'success': '#1D7A4D',
+            'on-success': '#FFFFFF',
+            'success-container': '#E6F4EC',
+            'on-success-container': '#145937',
+            'warning': '#A06A00',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3DC',
+            'on-warning-container': '#7A5000',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '14px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '24px',
+            'page-margin': '28px',
+          },
+          fontFamily: {
+            'sans': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['21px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'kpi-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-sans antialiased min-h-screen flex flex-col md:flex-row">
+  <!-- Fixed Left Sidebar (230px) -->
+  <aside style="width: 230px; min-width: 230px;" class="min-h-screen bg-surface-container border-r border-outline p-gutter-lg flex flex-col gap-gutter-xl shrink-0">
+    <div class="px-2 pt-1 flex flex-col gap-gutter-xs">
+      <div class="font-headline text-headline-md text-on-surface tracking-tight">
+        Hawky <span class="text-primary">for Breltz</span>
+      </div>
+      <p class="text-label-md text-on-surface-variant">Promise-to-Product Fit</p>
+    </div>
+
+    <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs flex-1">
+      <a href="../profit-after-returns/ProfitAfterReturns.html" aria-current="page" class="block rounded p-2.5 bg-primary-container transition-colors duration-state-change">
+        <div class="text-body-md font-semibold text-on-surface leading-tight">1 Profit after returns</div>
+        <div class="text-label-md text-on-surface-variant mt-0.5">Monday view, Aditya and Sneha</div>
+      </a>
+
+      <a href="../promise-check/PromiseCheck.html" class="block rounded p-2.5 hover:bg-surface-subtle transition-colors duration-state-change">
+        <div class="text-body-md font-semibold text-on-surface leading-tight">2 Promise check</div>
+        <div class="text-label-md text-on-surface-variant mt-0.5">Ads vs product, Sneha and agency</div>
+      </a>
+
+      <a href="../product-page/ProductPage.html" class="block rounded p-2.5 hover:bg-surface-subtle transition-colors duration-state-change">
+        <div class="text-body-md font-semibold text-on-surface leading-tight">3 Product page</div>
+        <div class="text-label-md text-on-surface-variant mt-0.5">Before purchase, customer</div>
+      </a>
+
+      <a href="../return-flow/ReturnFlow.html" class="block rounded p-2.5 hover:bg-surface-subtle transition-colors duration-state-change">
+        <div class="text-body-md font-semibold text-on-surface leading-tight">4 Return flow</div>
+        <div class="text-label-md text-on-surface-variant mt-0.5">At return, Pooja</div>
+      </a>
+    </nav>
+
+    <div class="pt-2 border-t border-outline flex flex-col gap-1">
+      <a href="../index.html" class="text-label-md text-primary hover:underline font-medium">← Open unified dashboard</a>
+      <span class="text-label-sm text-on-surface-variant">Breltz Bags · ₹38 Cr D2C</span>
+    </div>
+  </aside>
+
+  <!-- Main Content (max-width 1040px) -->
+  <main class="flex-1 min-w-0 p-4 sm:p-page-margin">
+    <div style="max-width: 1040px;" class="mx-auto flex flex-col gap-gutter-md">
+      <!-- Top Prototype Banner -->
+      <div role="note" class="bg-banner-surface border border-outline rounded-md px-4 py-2.5 text-body-sm text-on-banner-surface">
+        <strong>Illustrative prototype.</strong> Figures marked <span class="font-semibold text-primary">✓</span> come from the discovery call. Ad-level spend, return rates and kept ROAS are sample values until the pilot joins ad, order and return records.
+      </div>
+
+      <!-- Page Header -->
+      <header class="flex flex-col gap-gutter-xs pt-1">
+        <h1 class="text-headline-lg text-on-surface">Hypothesis: the ads that win on Meta ROAS may not win once returns are counted</h1>
+        <p class="text-body-sm text-on-surface-variant">Meta credits the sale at purchase and never hears about the return. Flip the ranking to see how today’s scale decisions could change.</p>
+      </header>
+
+      <!-- Main Card: Same four ads, two rankings -->
+      <section aria-label="Same four ads, two rankings" class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 class="text-headline-md text-on-surface">Same four ads, two rankings</h2>
+          <div role="tablist" aria-label="Ranking mode" class="inline-flex items-center p-1 rounded bg-surface-subtle border border-outline gap-1">
+            <button type="button" id="tab-meta" role="tab" aria-selected="false" onclick="setRanking('meta')" class="px-3 py-1 rounded-sm text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              Meta ROAS (today)
+            </button>
+            <button type="button" id="tab-kept" role="tab" aria-selected="true" onclick="setRanking('kept')" class="px-3 py-1 rounded-sm text-label-md bg-primary-container text-on-primary-container font-semibold transition-colors duration-state-change">
+              Kept-sale ROAS
+            </button>
+          </div>
+        </div>
+
+        <div class="border border-outline rounded overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[650px]">
+            <thead>
+              <tr class="border-b border-outline bg-surface-subtle">
+                <th scope="col" class="px-3 py-2.5 text-label-md text-on-surface-variant font-semibold">Ad</th>
+                <th scope="col" class="px-3 py-2.5 text-label-md text-on-surface-variant text-right font-semibold">Spend (₹ L)</th>
+                <th scope="col" class="px-3 py-2.5 text-label-md text-on-surface-variant text-right font-semibold">Meta ROAS</th>
+                <th scope="col" class="px-3 py-2.5 text-label-md text-on-surface-variant text-right font-semibold">Kept ROAS</th>
+                <th scope="col" class="px-3 py-2.5 text-label-md text-on-surface-variant text-right font-semibold">Return rate</th>
+                <th scope="col" class="px-3 py-2.5 text-label-md text-on-surface-variant font-semibold">Main reason</th>
+                <th scope="col" class="px-3 py-2.5 text-label-md text-on-surface-variant font-semibold">Next step</th>
+              </tr>
+            </thead>
+            <tbody id="ads-table-body" class="divide-y divide-outline">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <p class="text-label-md text-on-surface-variant">
+          Kept-sale ROAS = Meta ROAS × (1 − return rate), before return costs. Returns arrive 8-10 days after delivery <span class="font-semibold text-primary">✓</span>, so ads under about 3 weeks old would show as estimates. Only about 40% of orders carry a reliable ad source <span class="font-semibold text-primary">✓</span>, so ad-level figures are directional until the order-ID join is live.
+        </p>
+      </section>
+
+      <!-- Four KPI Tiles -->
+      <section aria-label="Baseline margin and return metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+          <span class="text-label-md text-on-surface-variant">Contribution margin <span class="font-semibold text-primary">✓</span></span>
+          <div>
+            <p class="text-kpi-lg text-error font-semibold tabular-nums">9%</p>
+            <p class="text-body-sm text-on-surface-variant mt-1">was 22% two years ago</p>
+          </div>
+        </article>
+
+        <article class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+          <span class="text-label-md text-on-surface-variant">Meta-reported ROAS <span class="font-semibold text-primary">✓</span></span>
+          <div>
+            <p class="text-kpi-lg text-on-surface font-semibold tabular-nums">3.2x</p>
+            <p class="text-body-sm text-on-surface-variant mt-1">scale rule: above 3x</p>
+          </div>
+        </article>
+
+        <article class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+          <span class="text-label-md text-on-surface-variant">Website customer-initiated returns <span class="font-semibold text-primary">✓</span></span>
+          <div>
+            <p class="text-kpi-lg text-error font-semibold tabular-nums">21-22%</p>
+            <p class="text-body-sm text-on-surface-variant mt-1">target: under 12%</p>
+          </div>
+        </article>
+
+        <article class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+          <span class="text-label-md text-on-surface-variant">Commuter returns graded A <span class="font-semibold text-primary">✓</span></span>
+          <div>
+            <p class="text-kpi-lg text-on-surface font-semibold tabular-nums">75-80%</p>
+            <p class="text-body-sm text-on-surface-variant mt-1">unused, not defective</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Margin Bridge Card -->
+      <section aria-label="Margin recovery bridge" class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="text-headline-md text-on-surface">Where margin could come back (to be tested in the pilot)</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md items-stretch">
+          <div class="p-3 rounded bg-surface-subtle border border-outline flex flex-col justify-between gap-gutter-xs">
+            <span class="text-label-md text-on-surface-variant">Today</span>
+            <p class="text-kpi-lg text-error font-semibold tabular-nums">9%</p>
+            <span class="text-body-sm text-on-surface-variant">Current contribution margin</span>
+          </div>
+
+          <div class="p-3 rounded bg-banner-surface border border-outline flex flex-col justify-between gap-gutter-xs">
+            <span class="text-label-md text-primary font-medium">Returns fix, company-wide</span>
+            <p class="text-kpi-lg text-primary font-semibold tabular-nums">+2-3 pts</p>
+            <span class="text-body-sm text-on-surface-variant">+4-6 on website if every avoided return becomes a kept sale</span>
+          </div>
+
+          <div class="p-3 rounded bg-surface-subtle border border-outline flex flex-col justify-between gap-gutter-xs">
+            <span class="text-label-md text-on-surface-variant">Other levers (spend on kept ROAS, RTO, discounts)</span>
+            <p class="text-kpi-lg text-warning font-semibold tabular-nums">unproven</p>
+            <span class="text-body-sm text-on-surface-variant">Pricing, freight, and COGS</span>
+          </div>
+
+          <div class="p-3 rounded bg-success-container border border-outline flex flex-col justify-between gap-gutter-xs">
+            <span class="text-label-md text-on-success-container font-medium">Target <span class="font-semibold text-primary">✓</span></span>
+            <p class="text-kpi-lg text-success font-semibold tabular-nums">18%</p>
+            <span class="text-body-sm text-on-success-container">Healthy D2C contribution</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two Collapsed Accordions -->
+      <section aria-label="Supporting notes" class="flex flex-col gap-gutter-sm">
+        <details class="bg-surface-container border border-outline rounded-md px-4 py-3">
+          <summary class="cursor-pointer text-body-md font-semibold text-on-surface list-none flex items-center justify-between">
+            <span>Where returns come from (channel and product)</span>
+            <span class="text-label-md text-on-surface-variant font-bold">+</span>
+          </summary>
+          <div class="mt-2 pt-2 border-t border-outline grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <p class="text-label-md font-semibold text-on-surface mb-2">By channel (customer-initiated ✓):</p>
+              <div class="flex justify-between text-body-sm"><span>Myntra</span><span class="font-semibold text-error">31%</span></div>
+              <div class="w-full bg-surface-subtle rounded-full h-2 my-1 overflow-hidden"><div class="bg-error h-2 rounded-full" style="width:77%"></div></div>
+              
+              <div class="flex justify-between text-body-sm pt-1"><span>Website</span><span class="font-semibold text-warning">21-22%</span></div>
+              <div class="w-full bg-surface-subtle rounded-full h-2 my-1 overflow-hidden"><div class="bg-warning h-2 rounded-full" style="width:54%"></div></div>
+
+              <div class="flex justify-between text-body-sm pt-1"><span>Amazon</span><span class="font-semibold text-success">13-14%</span></div>
+              <div class="w-full bg-surface-subtle rounded-full h-2 my-1 overflow-hidden"><div class="bg-success h-2 rounded-full" style="width:34%"></div></div>
+              <p class="text-body-sm text-on-surface-variant mt-2">Myntra’s listing may still show the old zip-in sleeve and “30L” (to confirm). Amazon has 2,400 reviews and a size-comparison image.</p>
+            </div>
+
+            <div class="p-3 bg-surface-subtle rounded text-body-sm text-on-surface-variant flex flex-col gap-1">
+              <p class="font-semibold text-on-surface">By product (weekly returns sheet ✓):</p>
+              <p>Most returned by volume: <strong class="text-on-surface">Commuter 28L Black</strong></p>
+              <p>Highest rate: <strong class="text-on-surface">Commuter 28L Sage and Dusty Rose</strong>, then Voyager 40L</p>
+              <p>School bags: <strong class="text-on-surface">almost never return</strong></p>
+              <p class="pt-2 border-t border-outline"><strong class="text-on-surface">By customer type:</strong> first-time vs repeat is not tracked today. The join adds it, and it tests whether audience mix, not the creative, is behind the April rise.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="bg-surface-container border border-outline rounded-md px-4 py-3">
+          <summary class="cursor-pointer text-body-md font-semibold text-on-surface list-none flex items-center justify-between">
+            <span>Why this screen</span>
+            <span class="text-label-md text-on-surface-variant font-bold">+</span>
+          </summary>
+          <p class="text-body-sm text-on-surface-variant mt-2 pt-2 border-t border-outline">
+            Aditya asked why people return, with numbers, and wants to act without killing growth. Sneha’s dashboard shows 3.2x but nothing after returns. The best-looking ads (4.5-5x) were scaled hardest from April, when returns rose. April also brought a vendor change and the V2 launch, so this is a hypothesis the pilot must confirm.
+          </p>
+        </details>
+      </section>
+
+      <footer class="pt-4 border-t border-outline text-label-md text-on-surface-variant">
+        Sample data: ad-level spend, return rates, kept ROAS, swatches and the margin recovery range are illustrative. Figures marked ✓ come from the discovery call.
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const rowsKept = [
+      { arrow: '▲3', arrowClass: 'text-success', ad: 'Studio static · Black', spend: '2.0', meta: '3.4x', kept: '2.99x', keptClass: 'text-success', ret: '12%', retClass: 'text-success', reason: 'Changed mind', next: 'Scale', nextClass: 'text-success' },
+      { arrow: '▼1', arrowClass: 'text-error', ad: 'Riya UGC “what’s in my bag”', spend: '6.0', meta: '5.0x', kept: '2.90x', keptClass: 'text-error', ret: '42%', retClass: 'text-error', reason: 'Fit', next: 'Add 15.6″ cut, fix first', nextClass: 'text-on-surface' },
+      { arrow: '▼1', arrowClass: 'text-error', ad: 'Agency carousel “16-inch”', spend: '4.5', meta: '4.5x', kept: '2.70x', keptClass: 'text-error', ret: '40%', retClass: 'text-error', reason: 'Laptop fit', next: 'Fix copy now', nextClass: 'text-error' },
+      { arrow: '▼1', arrowClass: 'text-error', ad: 'Ananya Dusty Rose reel', spend: '3.0', meta: '3.9x', kept: '2.26x', keptClass: 'text-warning', ret: '42%', retClass: 'text-error', reason: 'Colour', next: 'Add real-colour note', nextClass: 'text-on-surface' }
+    ];
+    const rowsMeta = [
+      { arrow: '', arrowClass: '', ad: 'Riya UGC “what’s in my bag”', spend: '6.0', meta: '5.0x', kept: '—', keptClass: 'text-on-surface-variant', ret: '—', retClass: 'text-on-surface-variant', reason: '—', next: 'Scale (rule: above 3x)', nextClass: 'text-primary' },
+      { arrow: '', arrowClass: '', ad: 'Agency carousel “16-inch”', spend: '4.5', meta: '4.5x', kept: '—', keptClass: 'text-on-surface-variant', ret: '—', retClass: 'text-on-surface-variant', reason: '—', next: 'Scale (rule: above 3x)', nextClass: 'text-primary' },
+      { arrow: '', arrowClass: '', ad: 'Ananya Dusty Rose reel', spend: '3.0', meta: '3.9x', kept: '—', keptClass: 'text-on-surface-variant', ret: '—', retClass: 'text-on-surface-variant', reason: '—', next: 'Scale (rule: above 3x)', nextClass: 'text-primary' },
+      { arrow: '', arrowClass: '', ad: 'Studio static · Black', spend: '2.0', meta: '3.4x', kept: '—', keptClass: 'text-on-surface-variant', ret: '—', retClass: 'text-on-surface-variant', reason: '—', next: 'Scale (rule: above 3x)', nextClass: 'text-primary' }
+    ];
+
+    function setRanking(mode) {
+      const data = mode === 'meta' ? rowsMeta : rowsKept;
+      const tbody = document.getElementById('ads-table-body');
+      tbody.innerHTML = data.map(r => `
+        <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+          <td class="px-3 py-3 text-body-md text-on-surface font-medium">
+            ${r.arrow ? `<span class="${r.arrowClass} text-label-md font-bold mr-1">${r.arrow}</span>` : ''}
+            <span>${r.ad}</span>
+          </td>
+          <td class="px-3 py-3 text-body-md text-on-surface text-right tabular-nums">${r.spend}</td>
+          <td class="px-3 py-3 text-body-md text-on-surface text-right font-semibold tabular-nums">${r.meta}</td>
+          <td class="px-3 py-3 text-body-md ${r.keptClass} text-right tabular-nums"><b>${r.kept}</b></td>
+          <td class="px-3 py-3 text-body-md ${r.retClass} text-right tabular-nums">${r.ret}</td>
+          <td class="px-3 py-3 text-body-sm text-on-surface-variant">${r.reason}</td>
+          <td class="px-3 py-3 text-body-sm ${r.nextClass} font-medium">${r.next}</td>
+        </tr>
+      `).join('');
+      const tabMeta = document.getElementById('tab-meta');
+      const tabKept = document.getElementById('tab-kept');
+      const activeCls = 'px-3 py-1 rounded-sm text-label-md bg-primary-container text-on-primary-container font-semibold transition-colors duration-state-change';
+      const inactiveCls = 'px-3 py-1 rounded-sm text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change';
+      tabMeta.className = mode === 'meta' ? activeCls : inactiveCls;
+      tabKept.className = mode === 'kept' ? activeCls : inactiveCls;
+      tabMeta.setAttribute('aria-selected', mode === 'meta');
+      tabKept.setAttribute('aria-selected', mode === 'kept');
+    }
+
+    setRanking('kept');
+  </script>
+</body>
+</html>
