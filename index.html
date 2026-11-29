@@ -159,6 +159,11 @@
         <div class="text-body-md font-semibold leading-tight">4 Return flow</div>
         <div class="text-label-md text-on-surface-variant dark:text-dark-muted mt-0.5">At return, Pooja</div>
       </button>
+
+      <button type="button" onclick="navigateTo(5)" id="nav-btn-5" aria-current="false" class="w-full text-left rounded p-2.5 transition-colors duration-state-change hover:bg-surface-subtle dark:hover:bg-dark-subtle text-on-surface dark:text-dark-text">
+        <div class="text-body-md font-semibold leading-tight">5 Data join &amp; pilot</div>
+        <div class="text-label-md text-on-surface-variant dark:text-dark-muted mt-0.5">Build plan, Meera and Sneha</div>
+      </button>
     </nav>
 
     <!-- Theme & Company Footer -->
@@ -198,6 +203,9 @@
       </button>
       <button type="button" onclick="navigateTo(4)" id="mobile-nav-4" class="shrink-0 px-3 py-1.5 rounded text-label-md font-medium text-on-surface-variant dark:text-dark-muted hover:bg-surface-subtle dark:hover:bg-dark-subtle">
         4 Return flow
+      </button>
+      <button type="button" onclick="navigateTo(5)" id="mobile-nav-5" class="shrink-0 px-3 py-1.5 rounded text-label-md font-medium text-on-surface-variant dark:text-dark-muted hover:bg-surface-subtle dark:hover:bg-dark-subtle">
+        5 Data join &amp; pilot
       </button>
     </nav>
   </header>
@@ -803,6 +811,197 @@
         </section>
       </div>
 
+      <!-- ========================================================================= -->
+      <!-- SCREEN 5: Data join & pilot (Build plan · Meera, Sneha)                  -->
+      <!-- ========================================================================= -->
+      <div id="screen-5" class="screen-view hidden flex flex-col gap-gutter-md">
+        <!-- Page Header -->
+        <header class="flex flex-col gap-gutter-xs pt-1">
+          <h1 class="text-headline-lg text-on-surface dark:text-dark-text">Join ad, order, return and reason, then send it back to Meta</h1>
+          <p class="text-body-sm text-on-surface-variant dark:text-dark-muted">Today you would need four tabs open <span class="font-semibold text-primary dark:text-dark-accent">✓</span>. Order ID exists in Shopify and the returns sheet, but not in Meta <span class="font-semibold text-primary dark:text-dark-accent">✓</span>.</p>
+        </header>
+
+        <!-- Card 1: Data Flow Pipeline -->
+        <section aria-label="Data flow architecture" class="bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="text-headline-md text-on-surface dark:text-dark-text">Data flow</h2>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm items-stretch">
+            <div class="p-3 rounded bg-surface-subtle dark:bg-dark-subtle border border-outline dark:border-dark-line flex flex-col justify-between gap-2">
+              <span class="text-label-md text-on-surface-variant dark:text-dark-muted font-medium">Meta ads</span>
+              <p class="text-body-md font-semibold text-on-surface dark:text-dark-text">ad_id, spend</p>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container dark:bg-dark-warn-container text-on-warning-container dark:text-dark-warn text-[11px] font-semibold w-fit">
+                No order ID <span class="font-bold ml-1 text-primary dark:text-dark-accent">✓</span>
+              </span>
+            </div>
+
+            <div class="p-3 rounded bg-surface-subtle dark:bg-dark-subtle border border-outline dark:border-dark-line flex flex-col justify-between gap-2">
+              <span class="text-label-md text-on-surface-variant dark:text-dark-muted font-medium">Shopify</span>
+              <p class="text-body-md font-semibold text-on-surface dark:text-dark-text">order ID, UTM, code</p>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container dark:bg-dark-warn-container text-on-warning-container dark:text-dark-warn text-[11px] font-semibold w-fit">
+                ~40% proper source <span class="font-bold ml-1 text-primary dark:text-dark-accent">✓</span>
+              </span>
+            </div>
+
+            <div class="p-3 rounded bg-surface-subtle dark:bg-dark-subtle border border-outline dark:border-dark-line flex flex-col justify-between gap-2">
+              <span class="text-label-md text-on-surface-variant dark:text-dark-muted font-medium">Returns sheet</span>
+              <p class="text-body-md font-semibold text-on-surface dark:text-dark-text">order ID, SKU, colour, QC grade</p>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container dark:bg-dark-warn-container text-on-warning-container dark:text-dark-warn text-[11px] font-semibold w-fit">
+                Reason = dropdown <span class="font-bold ml-1 text-primary dark:text-dark-accent">✓</span>
+              </span>
+            </div>
+
+            <div class="p-3 rounded bg-surface-subtle dark:bg-dark-subtle border border-outline dark:border-dark-line flex flex-col justify-between gap-2">
+              <span class="text-label-md text-on-surface-variant dark:text-dark-muted font-medium">Freshdesk + call notes</span>
+              <p class="text-body-md font-semibold text-on-surface dark:text-dark-text">free-text reasons</p>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container dark:bg-dark-warn-container text-on-warning-container dark:text-dark-warn text-[11px] font-semibold w-fit">
+                Order ID often missing <span class="font-bold ml-1 text-primary dark:text-dark-accent">✓</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="text-center font-semibold text-primary dark:text-dark-accent text-body-sm py-1">
+            ↓ joined on order ID ↓
+          </div>
+
+          <div class="bg-banner-surface dark:bg-dark-banner border border-outline dark:border-dark-line rounded-md p-3 text-center text-body-sm text-on-banner-surface dark:text-dark-text">
+            <strong>Kept-sale ROAS by ad</strong> → scale and kill calls in Sneha’s weekly review → <strong>predicted return-adjusted value sent to Meta via CAPI</strong>
+          </div>
+
+          <p class="text-body-sm text-on-surface-variant dark:text-dark-muted">
+            Returns land 8-10 days after delivery <span class="font-semibold text-primary dark:text-dark-accent">✓</span>, so the value sent at purchase is a prediction: order value × (1 − predicted return rate for that SKU and colour), corrected once the real outcome is known. Start with a simple rate by SKU and colour, not a model.
+          </p>
+          <p class="text-body-sm text-on-surface-variant dark:text-dark-muted">
+            Amazon (Seller Central reports) and Myntra (monthly, coarse reason codes <span class="font-semibold text-primary dark:text-dark-accent">✓</span>) stay separate and join later.
+          </p>
+        </section>
+
+        <!-- Two Cards: Gaps and Fixes + Join Status -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Gaps and Fixes Card -->
+          <article class="bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <h2 class="text-headline-md text-on-surface dark:text-dark-text">Gaps and fixes</h2>
+            
+            <div class="border border-outline dark:border-dark-line rounded overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[320px]">
+                <thead>
+                  <tr class="border-b border-outline dark:border-dark-line bg-surface-subtle dark:bg-dark-subtle">
+                    <th scope="col" class="px-3 py-2 text-label-md text-on-surface-variant dark:text-dark-muted font-semibold">Gap</th>
+                    <th scope="col" class="px-3 py-2 text-label-md text-on-surface-variant dark:text-dark-muted font-semibold">Fix</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline dark:divide-dark-line text-body-sm text-on-surface dark:text-dark-text">
+                  <tr class="hover:bg-surface-subtle dark:hover:bg-dark-subtle">
+                    <td class="px-3 py-2.5 font-medium">No order ID in Meta</td>
+                    <td class="px-3 py-2.5 text-on-surface-variant dark:text-dark-muted">Pass order ID as a custom parameter on the CAPI purchase event</td>
+                  </tr>
+                  <tr class="hover:bg-surface-subtle dark:hover:bg-dark-subtle">
+                    <td class="px-3 py-2.5 font-medium">No ad on the order</td>
+                    <td class="px-3 py-2.5 text-on-surface-variant dark:text-dark-muted">Add ad_id as a dynamic URL parameter and save it as a Shopify order attribute</td>
+                  </tr>
+                  <tr class="hover:bg-surface-subtle dark:hover:bg-dark-subtle">
+                    <td class="px-3 py-2.5 font-medium">WhatsApp COD orders have no UTM</td>
+                    <td class="px-3 py-2.5 text-on-surface-variant dark:text-dark-muted">Agent tags the source when placing the order</td>
+                  </tr>
+                  <tr class="hover:bg-surface-subtle dark:hover:bg-dark-subtle">
+                    <td class="px-3 py-2.5 font-medium">Tickets without order ID</td>
+                    <td class="px-3 py-2.5 text-on-surface-variant dark:text-dark-muted">Make order ID a required field</td>
+                  </tr>
+                  <tr class="hover:bg-surface-subtle dark:hover:bg-dark-subtle">
+                    <td class="px-3 py-2.5 font-medium">Useless return reason</td>
+                    <td class="px-3 py-2.5 text-on-surface-variant dark:text-dark-muted">One-tap reason (screen 4), stored with the order ID</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Join Status Card -->
+          <article class="bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-3">
+              <h2 class="text-headline-md text-on-surface dark:text-dark-text">Join status</h2>
+              <p class="text-body-sm text-on-surface-variant dark:text-dark-muted">Share of returns attributable to an ad (ad-level calls need 70%+)</p>
+
+              <div class="flex flex-col gap-2 pt-2">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="font-medium text-on-surface dark:text-dark-text">Today</span>
+                  <span class="font-semibold text-error dark:text-dark-bad">0%</span>
+                </div>
+                <div class="w-full bg-surface-subtle dark:bg-dark-subtle rounded-full h-2 overflow-hidden">
+                  <div class="bg-error dark:bg-dark-bad h-2 rounded-full" style="width: 1%;"></div>
+                </div>
+
+                <div class="flex items-center justify-between text-body-sm pt-2">
+                  <span class="font-medium text-on-surface dark:text-dark-text">Target before ad-level calls</span>
+                  <span class="font-semibold text-success dark:text-dark-ok">70%</span>
+                </div>
+                <div class="w-full bg-surface-subtle dark:bg-dark-subtle rounded-full h-2 overflow-hidden">
+                  <div class="bg-success dark:bg-dark-ok h-2 rounded-full" style="width: 70%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 bg-surface-subtle dark:bg-dark-subtle rounded border border-outline dark:border-dark-line text-body-sm text-on-surface-variant dark:text-dark-muted">
+              <strong class="text-on-surface dark:text-dark-text">Week-1 minimum data <span class="text-primary dark:text-dark-accent">✓</span> (offered at 16:52):</strong> Shopify export, the weekly returns sheet, Meta read access, Freshdesk export.
+            </div>
+          </article>
+        </section>
+
+        <!-- Card 4: Pilot Timeline -->
+        <section aria-label="Pilot roadmap" class="bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="text-headline-md text-on-surface dark:text-dark-text">Pilot timeline (Commuter 28L)</h2>
+          
+          <div class="border border-outline dark:border-dark-line rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[560px]">
+              <thead>
+                <tr class="border-b border-outline dark:border-dark-line bg-surface-subtle dark:bg-dark-subtle">
+                  <th scope="col" class="px-3 py-2 text-label-md text-on-surface-variant dark:text-dark-muted font-semibold w-24">Weeks</th>
+                  <th scope="col" class="px-3 py-2 text-label-md text-on-surface-variant dark:text-dark-muted font-semibold">Activity</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline dark:divide-dark-line text-body-sm text-on-surface dark:text-dark-text">
+                <tr class="hover:bg-surface-subtle dark:hover:bg-dark-subtle">
+                  <td class="px-3 py-2.5 font-semibold text-primary dark:text-dark-accent">1</td>
+                  <td class="px-3 py-2.5">Tag about 300 tickets, join the returns sheet to Shopify. Ship the Myntra and “16-inch” fixes. If fit and colour are under about 20% of reasons, stop and revisit, including audience mix.</td>
+                </tr>
+                <tr class="hover:bg-surface-subtle dark:hover:bg-dark-subtle">
+                  <td class="px-3 py-2.5 font-semibold text-primary dark:text-dark-accent">2-3</td>
+                  <td class="px-3 py-2.5">Order ID and ad ID to Meta, one-tap reason, build the fit checker.</td>
+                </tr>
+                <tr class="hover:bg-surface-subtle dark:hover:bg-dark-subtle">
+                  <td class="px-3 py-2.5 font-semibold text-primary dark:text-dark-accent">4-9</td>
+                  <td class="px-3 py-2.5">A/B on the product page and offer with a holdout. About 600 Commuter orders a week (estimate from ₹38 Cr × 55% × 30% ÷ ₹2,000) means about 300 per arm per week, so about 1,700 per arm takes 5-6 weeks.</td>
+                </tr>
+                <tr class="hover:bg-surface-subtle dark:hover:bg-dark-subtle">
+                  <td class="px-3 py-2.5 font-semibold text-primary dark:text-dark-accent">8</td>
+                  <td class="px-3 py-2.5"><strong>Early, non-binding read</strong> on leading indicators: reason mix, offer take-rate, fit and colour tickets per 100 orders. It cannot trigger roll-out.</td>
+                </tr>
+                <tr class="hover:bg-surface-subtle dark:hover:bg-dark-subtle">
+                  <td class="px-3 py-2.5 font-semibold text-primary dark:text-dark-accent">12-13</td>
+                  <td class="px-3 py-2.5"><strong>Final read</strong> on the matured (21-day) return rate. Treated 4+ points below holdout with flat conversion: roll out to Voyager 40L. Conversion down: keep page fixes, drop the offer.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="text-label-md text-on-surface-variant dark:text-dark-muted">
+            Commercial scope: weeks 1-4 are a services-led pilot. What works becomes a product feature.
+          </p>
+        </section>
+
+        <!-- Collapsed Accordion -->
+        <section aria-label="Supporting notes">
+          <details class="group bg-surface-container dark:bg-dark-card border border-outline dark:border-dark-line rounded-md px-4 py-3 transition-colors">
+            <summary class="cursor-pointer text-body-md font-semibold text-on-surface dark:text-dark-text list-none flex items-center justify-between">
+              <span>Why this screen</span>
+              <span class="text-label-md text-on-surface-variant dark:text-dark-muted group-open:rotate-45 transition-transform duration-state-change font-bold text-base">+</span>
+            </summary>
+            <p class="text-body-sm text-on-surface-variant dark:text-dark-muted mt-2 pt-2 border-t border-outline dark:border-dark-line">
+              Sneha cannot see returns by campaign and Aditya does not trust the 3.2x <span class="font-semibold text-primary dark:text-dark-accent">✓</span>. Nothing here can be judged until the join exists, so it is the first thing built. The 21-day return lag is why the final read is at weeks 12-13, not week 10.
+            </p>
+          </details>
+        </section>
+      </div>
+
       <!-- Persistent Footer Note (Exact wording from PRD & snippet) -->
       <footer class="pt-6 pb-8 border-t border-outline dark:border-dark-line flex flex-col sm:flex-row items-center justify-between gap-2 text-label-md text-on-surface-variant dark:text-dark-muted">
         <span>Sample data: ad-level spend, return rates, kept ROAS, swatches and the margin recovery range are illustrative.</span>
@@ -832,7 +1031,7 @@
       });
 
       // Update sidebar nav buttons
-      for (let i = 1; i <= 4; i++) {
+      for (let i = 1; i <= 5; i++) {
         const btn = document.getElementById(`nav-btn-${i}`);
         const mBtn = document.getElementById(`mobile-nav-${i}`);
         const isActive = i === screenNum;
@@ -856,7 +1055,7 @@
       }
 
       // Sync window hash
-      const hashes = ['', 'profit-after-returns', 'promise-check', 'product-page', 'return-flow'];
+      const hashes = ['', 'profit-after-returns', 'promise-check', 'product-page', 'return-flow', 'data-join'];
       window.location.hash = hashes[screenNum];
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -867,6 +1066,7 @@
       if (hash === 'promise-check') navigateTo(2);
       else if (hash === 'product-page') navigateTo(3);
       else if (hash === 'return-flow') navigateTo(4);
+      else if (hash === 'data-join' || hash === 'pilot') navigateTo(5);
       else navigateTo(1);
 
       // Initialize default state
