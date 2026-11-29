@@ -166,7 +166,7 @@
         </div>
 
         <p class="text-label-md text-on-surface-variant">
-          Kept-sale ROAS = Meta ROAS × (1 − return rate), before return costs. Returns arrive 8-10 days after delivery <span class="font-semibold text-primary">✓</span>, so ads under about 3 weeks old would show as estimates. Only about 40% of orders carry a reliable ad source <span class="font-semibold text-primary">✓</span>, so ad-level figures are directional until the order-ID join is live.
+          Kept-sale ROAS = Meta ROAS × (1 − return rate). <strong class="text-on-surface font-semibold">It is before return costs, so it ranks revenue kept, not profit.</strong> Returns arrive 8-10 days after delivery <span class="font-semibold text-primary">✓</span>, so ads under about 3 weeks old would show as estimates. Only about 40% of orders carry a reliable ad source <span class="font-semibold text-primary">✓</span>, so ad-level figures are directional until the order-ID join is live.
         </p>
       </section>
 
@@ -217,9 +217,9 @@
           </div>
 
           <div class="p-3 rounded bg-banner-surface border border-outline flex flex-col justify-between gap-gutter-xs">
-            <span class="text-label-md text-primary font-medium">Returns fix, company-wide</span>
-            <p class="text-kpi-lg text-primary font-semibold tabular-nums">+2-3 pts</p>
-            <span class="text-body-sm text-on-surface-variant">+4-6 on website if every avoided return becomes a kept sale</span>
+            <span class="text-label-md text-primary font-semibold">Returns fix, company-wide (modelled)</span>
+            <p class="text-kpi-lg text-primary font-semibold tabular-nums">+0.8 to +3.4 pts</p>
+            <span class="text-body-sm text-on-surface-variant">Company-wide, modelled. Website +1.5 to +6.3. Mid case about +2.</span>
           </div>
 
           <div class="p-3 rounded bg-surface-subtle border border-outline flex flex-col justify-between gap-gutter-xs">
@@ -236,8 +236,93 @@
         </div>
       </section>
 
-      <!-- Two Collapsed Accordions -->
+      <!-- Collapsed Accordions (Sizing Panel, Returns Origin, Rationale) -->
       <section aria-label="Supporting notes" class="flex flex-col gap-gutter-sm">
+        <details class="bg-surface-container border border-outline rounded-md px-4 py-3">
+          <summary class="cursor-pointer text-body-md font-semibold text-on-surface list-none flex items-center justify-between">
+            <span>How the margin range is sized (assumptions, to confirm)</span>
+            <span class="text-label-md text-on-surface-variant font-bold">+</span>
+          </summary>
+          <div class="mt-2 pt-2 border-t border-outline flex flex-col gap-4 text-body-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-body-sm">
+                <thead>
+                  <tr class="border-b border-outline text-label-md text-on-surface-variant">
+                    <th class="py-2 pr-4 font-semibold">Input</th>
+                    <th class="py-2 px-4 text-right font-semibold">Value</th>
+                    <th class="py-2 pl-4 font-semibold">Source</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <tr class="hover:bg-surface-subtle">
+                    <td class="py-2 pr-4 text-on-surface">Reverse pickup</td>
+                    <td class="py-2 px-4 text-right tabular-nums text-on-surface font-medium">₹140-180</td>
+                    <td class="py-2 pl-4 text-on-surface-variant"><span class="font-semibold text-primary">✓</span> Call</td>
+                  </tr>
+                  <tr class="hover:bg-surface-subtle">
+                    <td class="py-2 pr-4 text-on-surface">QC and repack</td>
+                    <td class="py-2 px-4 text-right tabular-nums text-on-surface font-medium">₹60</td>
+                    <td class="py-2 pl-4 text-on-surface-variant">Assumption</td>
+                  </tr>
+                  <tr class="hover:bg-surface-subtle">
+                    <td class="py-2 pr-4 text-on-surface">Seconds loss (12% of units, 40% off, ₹2,000 order)</td>
+                    <td class="py-2 px-4 text-right tabular-nums text-on-surface font-medium">₹96</td>
+                    <td class="py-2 pl-4 text-on-surface-variant">Call + assumed order value</td>
+                  </tr>
+                  <tr class="hover:bg-surface-subtle font-semibold">
+                    <td class="py-2 pr-4 text-on-surface">Cost per customer-initiated return</td>
+                    <td class="py-2 px-4 text-right tabular-nums text-on-surface">₹296-336</td>
+                    <td class="py-2 pl-4 text-on-surface-variant font-normal">Forward shipping excluded: paid either way</td>
+                  </tr>
+                  <tr class="hover:bg-surface-subtle">
+                    <td class="py-2 pr-4 text-on-surface">Gross margin per kept order (50% of ₹2,000)</td>
+                    <td class="py-2 px-4 text-right tabular-nums text-on-surface font-medium">₹1,000</td>
+                    <td class="py-2 pl-4 text-on-surface-variant">Assumption</td>
+                  </tr>
+                  <tr class="hover:bg-surface-subtle">
+                    <td class="py-2 pr-4 text-on-surface">Website return rate 21.5% to 12%</td>
+                    <td class="py-2 px-4 text-right tabular-nums text-on-surface font-medium">9.5 pts of orders</td>
+                    <td class="py-2 pl-4 text-on-surface-variant"><span class="font-semibold text-primary">✓</span> Call + Aditya’s target</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-body-sm">
+                <thead>
+                  <tr class="border-b border-outline text-label-md text-on-surface-variant">
+                    <th class="py-2 pr-4 font-semibold">Scenario</th>
+                    <th class="py-2 px-4 text-right font-semibold">Website pts</th>
+                    <th class="py-2 pl-4 text-right font-semibold">Company-wide (×0.55)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <tr class="hover:bg-surface-subtle">
+                    <td class="py-2 pr-4 text-on-surface">Cost only: the mismatched buyer never orders, no sale margin gained</td>
+                    <td class="py-2 px-4 text-right tabular-nums text-on-surface">~1.5</td>
+                    <td class="py-2 pl-4 text-right tabular-nums text-on-surface">~0.8</td>
+                  </tr>
+                  <tr class="hover:bg-surface-subtle">
+                    <td class="py-2 pr-4 text-on-surface">Half of avoided returns become kept sales</td>
+                    <td class="py-2 px-4 text-right tabular-nums text-on-surface">~3.9</td>
+                    <td class="py-2 pl-4 text-right tabular-nums text-on-surface">~2.1</td>
+                  </tr>
+                  <tr class="hover:bg-surface-subtle">
+                    <td class="py-2 pr-4 text-on-surface">Every avoided return becomes a kept sale</td>
+                    <td class="py-2 px-4 text-right tabular-nums text-on-surface">~6.3</td>
+                    <td class="py-2 pl-4 text-right tabular-nums text-on-surface">~3.4</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="text-label-md text-on-surface-variant">
+              Simplified: ignores ad cost and tax. The pilot touches only Commuter 28L (about 30% of website revenue), so the website-wide 12% target needs roll-out to Voyager 40L and the other lines. The remaining gap to 18% (kept-ROAS spend, RTO, discounts) is not sized.
+            </p>
+          </div>
+        </details>
+
         <details class="bg-surface-container border border-outline rounded-md px-4 py-3">
           <summary class="cursor-pointer text-body-md font-semibold text-on-surface list-none flex items-center justify-between">
             <span>Where returns come from (channel and product)</span>
@@ -272,14 +357,19 @@
             <span>Why this screen</span>
             <span class="text-label-md text-on-surface-variant font-bold">+</span>
           </summary>
-          <p class="text-body-sm text-on-surface-variant mt-2 pt-2 border-t border-outline">
-            Aditya asked why people return, with numbers, and wants to act without killing growth. Sneha’s dashboard shows 3.2x but nothing after returns. The best-looking ads (4.5-5x) were scaled hardest from April, when returns rose. April also brought a vendor change and the V2 launch, so this is a hypothesis the pilot must confirm.
-          </p>
+          <div class="text-body-sm text-on-surface-variant mt-2 pt-2 border-t border-outline flex flex-col gap-2">
+            <p>
+              Aditya asked why people return, with numbers, and wants to act without killing growth. Sneha’s dashboard shows 3.2x but nothing after returns. The best-looking ads (4.5-5x) were scaled hardest from April, when returns rose. April also brought a vendor change and the V2 launch, so this is a hypothesis the pilot must confirm.
+            </p>
+            <p>
+              <strong class="text-on-surface font-semibold">Product risk, not just copy:</strong> V2 is slimmer by design, and the old Commuter 30 fit 16″ easily <span class="font-semibold text-primary">✓</span>. If returns come mostly from Commuter 30 upgraders or from fit even with accurate copy, the fix is product or packaging, and the pilot should say so.
+            </p>
+          </div>
         </details>
       </section>
 
       <footer class="pt-4 border-t border-outline text-label-md text-on-surface-variant">
-        Sample data: ad-level spend, return rates, kept ROAS, swatches and the margin recovery range are illustrative. Figures marked ✓ come from the discovery call.
+        Sample data: ad-level spend, return rates, kept ROAS, swatches and the data-join status are illustrative. The margin range is modelled on stated assumptions. Figures marked ✓ come from the discovery call.
       </footer>
     </div>
   </main>
