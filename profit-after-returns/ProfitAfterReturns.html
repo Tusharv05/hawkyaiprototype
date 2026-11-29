@@ -286,16 +286,16 @@
 
   <script>
     const rowsKept = [
-      { arrow: '▲3', arrowClass: 'text-success', ad: 'Studio static · Black', spend: '2.0', meta: '3.4x', kept: '2.99x', keptClass: 'text-success', ret: '12%', retClass: 'text-success', reason: 'Changed mind', next: 'Scale', nextClass: 'text-success' },
-      { arrow: '▼1', arrowClass: 'text-error', ad: 'Riya UGC “what’s in my bag”', spend: '6.0', meta: '5.0x', kept: '2.90x', keptClass: 'text-error', ret: '42%', retClass: 'text-error', reason: 'Fit', next: 'Add 15.6″ cut, fix first', nextClass: 'text-on-surface' },
-      { arrow: '▼1', arrowClass: 'text-error', ad: 'Agency carousel “16-inch”', spend: '4.5', meta: '4.5x', kept: '2.70x', keptClass: 'text-error', ret: '40%', retClass: 'text-error', reason: 'Laptop fit', next: 'Fix copy now', nextClass: 'text-error' },
-      { arrow: '▼1', arrowClass: 'text-error', ad: 'Ananya Dusty Rose reel', spend: '3.0', meta: '3.9x', kept: '2.26x', keptClass: 'text-warning', ret: '42%', retClass: 'text-error', reason: 'Colour', next: 'Add real-colour note', nextClass: 'text-on-surface' }
+      { ad: 'Studio static · Black', spend: '2.0', meta: '3.4x', kept: '2.99x', keptClass: 'text-success', ret: '12%', retClass: 'text-success', reason: 'Changed mind', next: 'Scale', nextClass: 'text-success' },
+      { ad: 'Riya UGC “what’s in my bag”', spend: '6.0', meta: '5.0x', kept: '2.90x', keptClass: 'text-error', ret: '42%', retClass: 'text-error', reason: 'Fit', next: 'Add 15.6″ cut, fix first', nextClass: 'text-on-surface' },
+      { ad: 'Agency carousel “16-inch”', spend: '4.5', meta: '4.5x', kept: '2.70x', keptClass: 'text-error', ret: '40%', retClass: 'text-error', reason: 'Laptop fit', next: 'Fix copy now', nextClass: 'text-error' },
+      { ad: 'Ananya Dusty Rose reel', spend: '3.0', meta: '3.9x', kept: '2.26x', keptClass: 'text-warning', ret: '42%', retClass: 'text-error', reason: 'Colour', next: 'Add real-colour note', nextClass: 'text-on-surface' }
     ];
     const rowsMeta = [
-      { arrow: '', arrowClass: '', ad: 'Riya UGC “what’s in my bag”', spend: '6.0', meta: '5.0x', kept: '—', keptClass: 'text-on-surface-variant', ret: '—', retClass: 'text-on-surface-variant', reason: '—', next: 'Scale (rule: above 3x)', nextClass: 'text-primary' },
-      { arrow: '', arrowClass: '', ad: 'Agency carousel “16-inch”', spend: '4.5', meta: '4.5x', kept: '—', keptClass: 'text-on-surface-variant', ret: '—', retClass: 'text-on-surface-variant', reason: '—', next: 'Scale (rule: above 3x)', nextClass: 'text-primary' },
-      { arrow: '', arrowClass: '', ad: 'Ananya Dusty Rose reel', spend: '3.0', meta: '3.9x', kept: '—', keptClass: 'text-on-surface-variant', ret: '—', retClass: 'text-on-surface-variant', reason: '—', next: 'Scale (rule: above 3x)', nextClass: 'text-primary' },
-      { arrow: '', arrowClass: '', ad: 'Studio static · Black', spend: '2.0', meta: '3.4x', kept: '—', keptClass: 'text-on-surface-variant', ret: '—', retClass: 'text-on-surface-variant', reason: '—', next: 'Scale (rule: above 3x)', nextClass: 'text-primary' }
+      { ad: 'Riya UGC “what’s in my bag”', spend: '6.0', meta: '5.0x', kept: '—', keptClass: 'text-on-surface-variant', ret: '—', retClass: 'text-on-surface-variant', reason: '—', next: 'Scale (rule: above 3x)', nextClass: 'text-primary' },
+      { ad: 'Agency carousel “16-inch”', spend: '4.5', meta: '4.5x', kept: '—', keptClass: 'text-on-surface-variant', ret: '—', retClass: 'text-on-surface-variant', reason: '—', next: 'Scale (rule: above 3x)', nextClass: 'text-primary' },
+      { ad: 'Ananya Dusty Rose reel', spend: '3.0', meta: '3.9x', kept: '—', keptClass: 'text-on-surface-variant', ret: '—', retClass: 'text-on-surface-variant', reason: '—', next: 'Scale (rule: above 3x)', nextClass: 'text-primary' },
+      { ad: 'Studio static · Black', spend: '2.0', meta: '3.4x', kept: '—', keptClass: 'text-on-surface-variant', ret: '—', retClass: 'text-on-surface-variant', reason: '—', next: 'Scale (rule: above 3x)', nextClass: 'text-primary' }
     ];
 
     function setRanking(mode) {
@@ -304,7 +304,6 @@
       tbody.innerHTML = data.map(r => `
         <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
           <td class="px-3 py-3 text-body-md text-on-surface font-medium">
-            ${r.arrow ? `<span class="${r.arrowClass} text-label-md font-bold mr-1">${r.arrow}</span>` : ''}
             <span>${r.ad}</span>
           </td>
           <td class="px-3 py-3 text-body-md text-on-surface text-right tabular-nums">${r.spend}</td>

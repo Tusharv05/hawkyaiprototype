@@ -976,17 +976,10 @@
         `).join('');
       } else {
         // Ranked by computed Kept ROAS
-        // Acceptance criteria: Studio static, Riya, carousel, Ananya with correct arrows
+        // Acceptance criteria: Studio static, Riya, carousel, Ananya
         const sorted = [...adsRawData].sort((a, b) => b.computedKeptRoas - a.computedKeptRoas);
 
         tbody.innerHTML = sorted.map((row) => {
-          let arrowIcon = '';
-          if (row.id === 'studio') {
-            arrowIcon = '<span class="text-success dark:text-dark-ok font-bold mr-1.5" title="Ranked #4 on Meta ROAS, now #1 on Kept ROAS">▲3</span>';
-          } else {
-            arrowIcon = '<span class="text-error dark:text-dark-bad font-bold mr-1.5" title="Rank dropped">▼1</span>';
-          }
-
           const diff = row.metaRoas - row.computedKeptRoas;
           const keptClass = diff > 1.0 ? 'text-error dark:text-dark-bad font-semibold' : 'text-success dark:text-dark-ok font-semibold';
           const returnClass = row.returnRate > 20 ? 'text-error dark:text-dark-bad font-semibold' : 'text-success dark:text-dark-ok font-semibold';
@@ -997,8 +990,7 @@
 
           return `
             <tr class="hover:bg-surface-subtle dark:hover:bg-dark-subtle transition-colors duration-state-change">
-              <td class="px-3 py-3 text-body-md text-on-surface dark:text-dark-text font-medium flex items-center">
-                ${arrowIcon}
+              <td class="px-3 py-3 text-body-md text-on-surface dark:text-dark-text font-medium">
                 <span>${row.ad}</span>
               </td>
               <td class="px-3 py-3 text-body-md text-on-surface dark:text-dark-text text-right tabular-nums">${row.spend.toFixed(1)}</td>

@@ -980,12 +980,6 @@ footer {
 
     $('#t tbody').innerHTML = rows.map(item => {
       const d = item.d;
-      let arrow = '';
-      if (isKept && item.diff !== 0) {
-        arrow = item.diff > 0
-          ? ` <span class="ok" style="font-weight:700;">▲${item.diff}</span>`
-          : ` <span class="bad" style="font-weight:700;">▼${-item.diff}</span>`;
-      }
       const keptVal = isKept
         ? `<b class="${(d.m - d.k) > 1.0 ? 'bad' : 'ok'}">${d.k.toFixed(2)}x</b>`
         : '—';
@@ -999,7 +993,7 @@ footer {
 
       return `
         <tr>
-          <td><b>${d.n}</b>${arrow}</td>
+          <td><b>${d.n}</b></td>
           <td class="num">${d.sp.toFixed(1)}</td>
           <td class="num"><b>${d.m.toFixed(1)}x</b></td>
           <td class="num">${keptVal}</td>
